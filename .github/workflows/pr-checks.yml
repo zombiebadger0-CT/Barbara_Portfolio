@@ -1,0 +1,55 @@
+# Pull request checks
+#
+# Checks the pull request itself, not the files in it:
+#   - Title: with squash merging, the title becomes the commit message on main,
+#     so it must follow Conventional Commits (rules in commitlint.config.mjs).
+#   - How to test: the description must explain how to test the change
+#     (see scripts/check-pr-body.mjs).
+#
+# Runs whenever the title or description is edited, and on every push.
+#
+# A pull request opened by the Docs checks workflow doesn't start this workflow
+# right away (GitHub doesn't let workflows trigger each other). Because both
+# checks are required to merge, the pull request stays blocked until you edit
+# the description to fill in "How to test". That edit starts this workflow.
+
+name: Pull request checks
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    name: PR title follows Conventional Commits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check the title
+        # Pass the title through an environment variable, never straight into
+        # the script, so a title can't run commands.
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | npx commitlint --verbose
+
+  how-to-test:
+    name: PR description has testing steps
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # Needs no dependencies, so it skips npm ci.
+      - name: Check the How to test section
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node scripts/check-pr-body.mjs
