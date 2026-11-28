@@ -1,8 +1,8 @@
 # Docs checks
 #
 # Runs on every push to a branch other than main:
-#   1. Runs six quality checks in parallel (build + broken links, Markdown lint,
-#      prose style, spelling, old URL check, accessibility).
+#   1. Runs seven quality checks in parallel (build + broken links, Markdown lint,
+#      prose style, spelling, old URL check, accessibility, commit messages).
 #   2. Opens a pull request into main if the branch doesn't have one yet.
 #   3. Posts a comment on the pull request saying whether it's ready to merge,
 #      and @mentions the person who pushed, so GitHub sends them a notification.
@@ -82,6 +82,23 @@ jobs:
       # https://barbaramorach.me. Needs no dependencies, so it skips npm ci.
       - run: node scripts/check-old-urls.mjs
 
+  commits:
+    name: Commit messages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Full history, so the branch can be compared with main.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      # Checks every commit on this branch that isn't in main yet against the
+      # Conventional Commits format. Rules are in commitlint.config.mjs.
+      - run: npm run lint:commits
+
   accessibility:
     name: Accessibility check
     runs-on: ubuntu-latest
@@ -115,7 +132,7 @@ jobs:
 
   pr-status:
     name: Open PR and report status
-    needs: [build, markdownlint, spelling, vale, old-urls, accessibility]
+    needs: [build, markdownlint, spelling, vale, old-urls, accessibility, commits]
     # Run even when a check fails (so the comment can report it), but not when cancelled.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -133,6 +150,7 @@ jobs:
       VALE: ${{ needs.vale.result }}
       OLD_URLS: ${{ needs.old-urls.result }}
       ACCESSIBILITY: ${{ needs.accessibility.result }}
+      COMMITS: ${{ needs.commits.result }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -147,7 +165,9 @@ jobs:
               echo "Branch has no new commits compared to main. Skipping."
               exit 0
             fi
-            # Use the branch's first commit message as the PR title.
+            # Use the branch's first commit message as the PR title. The Commit
+            # messages check makes sure it follows Conventional Commits, and
+            # squash merging makes the PR title the commit message on main.
             TITLE=$(git log --reverse --format=%s origin/main..HEAD | head -n 1)
             gh pr create --base main --head "$BRANCH" --title "$TITLE" \
               --body-file .github/pull_request_template.md
@@ -162,7 +182,7 @@ jobs:
         run: |
           icon() { case "$1" in success) echo "✅ Passed";; failure) echo "❌ Failed";; *) echo "⚪ $1";; esac; }
           SHA=$(git rev-parse --short HEAD)
-          if [ "$BUILD$MARKDOWNLINT$SPELLING$VALE$OLD_URLS$ACCESSIBILITY" = "successsuccesssuccesssuccesssuccesssuccess" ]; then
+          if [ "$BUILD$MARKDOWNLINT$SPELLING$VALE$OLD_URLS$ACCESSIBILITY$COMMITS" = "successsuccesssuccesssuccesssuccesssuccesssuccess" ]; then
             HEADLINE="✅ **All checks passed. This pull request is ready to merge.**"
           else
             HEADLINE="❌ **Some checks failed. Fix them before merging.** [See the details]($RUN_URL)."
@@ -180,11 +200,12 @@ jobs:
           | Prose style (Vale) | $(icon "$VALE") |
           | Old URL check | $(icon "$OLD_URLS") |
           | Accessibility | $(icon "$ACCESSIBILITY") |
+          | Commit messages | $(icon "$COMMITS") |
 
           [View the full run]($RUN_URL)
           EOF
           gh pr comment "$PR" --body-file comment.md
 
       - name: Fail if any check failed
-        if: needs.build.result != 'success' || needs.markdownlint.result != 'success' || needs.spelling.result != 'success' || needs.vale.result != 'success' || needs['old-urls'].result != 'success' || needs.accessibility.result != 'success'
+        if: needs.build.result != 'success' || needs.markdownlint.result != 'success' || needs.spelling.result != 'success' || needs.vale.result != 'success' || needs['old-urls'].result != 'success' || needs.accessibility.result != 'success' || needs.commits.result != 'success'
         run: exit 1

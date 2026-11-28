@@ -17,6 +17,13 @@ Guidance for Claude Code when working in this repository.
   - **Testing**: automated checks such as build checks, broken-link checks, prose and style linting (for example, Vale or markdownlint), and spell checking.
   - **CI/CD**: automated workflows (for example, GitHub Actions) that run the checks and deploy the site.
 
+## Commit messages and pull request titles
+
+- Follow **Conventional Commits** (rules in `commitlint.config.mjs`, documented in the README). A Git hook and CI reject anything else.
+- Format: `<type>[optional scope][!]: <description>`, with the description starting lowercase (for example, `docs(cv): add 2026 contract role`). This is the one place sentence case doesn't apply.
+- Add `!` **only** for a breaking change: a change that breaks existing links to the site, such as removing a page or changing its URL. Don't add it to every commit.
+- Pull requests are squash merged, so the PR title becomes the commit on `main`. Keep the title in the same format.
+
 ## Writing style: sentence-case headings
 
 - All content follows the **Google developer documentation style guide**, which Vale enforces in CI.

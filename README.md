@@ -50,6 +50,45 @@ npm run lint
 If a real word is flagged as misspelled, add it to the `words` list in
 `cspell.json`.
 
+## Commit messages
+
+Commit messages and pull request titles follow
+[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
+
+```text
+<type>[optional scope][!]: <description>
+
+docs(cv): add 2026 contract role
+fix: correct broken link on the About page
+```
+
+| Type       | Use it for                                                  |
+| ---------- | ----------------------------------------------------------- |
+| `docs`     | New or edited writing: samples, CV, blog, About page        |
+| `feat`     | A new site feature, such as a new page layout or component  |
+| `fix`      | A bug fix, such as a broken layout or a wrong link          |
+| `style`    | Visual design only: colors, fonts, spacing                  |
+| `ci`       | GitHub Actions workflows and automated checks               |
+| `build`    | Docusaurus configuration, dependencies, and build tooling   |
+| `chore`    | Housekeeping, such as adding words to the spelling list     |
+| `refactor` | Code restructuring that doesn't change what visitors see    |
+| `revert`   | Undoing an earlier commit                                   |
+
+Start the description with a lowercase letter. Add `!` before the colon only
+for a breaking change: a change that breaks existing links to the site, such
+as removing a page or changing its URL (`docs!: move samples to /portfolio`).
+
+Three places check the format:
+
+- **On your computer:** a Git hook (installed by `npm install`) rejects a
+  badly formatted message when you commit, before anything is pushed.
+- **On every push:** the Commit messages check in CI tests every commit on the
+  branch that isn't in `main` yet. To run it locally: `npm run lint:commits`.
+- **On the pull request:** the PR title check runs when a title is edited.
+  Pull requests are squash merged, so the title becomes the commit on `main`.
+
+The rules are in `commitlint.config.mjs`.
+
 To run the accessibility check locally (requires Google Chrome):
 
 ```bash

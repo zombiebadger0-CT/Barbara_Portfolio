@@ -1,0 +1,37 @@
+# Pull request title check
+#
+# With squash merging, a pull request's title becomes the commit message on
+# main, so the title must follow Conventional Commits too. This workflow
+# re-checks the title whenever it's edited, so renaming a pull request can't
+# slip a badly formatted message into main. Rules are in commitlint.config.mjs.
+#
+# A pull request opened by the Docs checks workflow doesn't start this workflow
+# (GitHub doesn't let workflows trigger each other). That's fine: those titles
+# come from the branch's first commit, which the Commit messages check covers.
+
+name: Pull request title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    name: PR title follows Conventional Commits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check the title
+        # Pass the title through an environment variable, never straight into
+        # the script, so a title can't run commands.
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | npx commitlint --verbose
