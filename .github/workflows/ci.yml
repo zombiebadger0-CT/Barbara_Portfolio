@@ -183,7 +183,7 @@ jobs:
           icon() { case "$1" in success) echo "✅ Passed";; failure) echo "❌ Failed";; *) echo "⚪ $1";; esac; }
           SHA=$(git rev-parse --short HEAD)
           if [ "$BUILD$MARKDOWNLINT$SPELLING$VALE$OLD_URLS$ACCESSIBILITY$COMMITS" = "successsuccesssuccesssuccesssuccesssuccesssuccess" ]; then
-            HEADLINE="✅ **All checks passed. This pull request is ready to merge.**"
+            HEADLINE="✅ **All docs checks passed.** Before merging, fill in **How to test** in the description. The pull request checks need it."
           else
             HEADLINE="❌ **Some checks failed. Fix them before merging.** [See the details]($RUN_URL)."
           fi

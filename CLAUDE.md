@@ -23,6 +23,7 @@ Guidance for Claude Code when working in this repository.
 - Format: `<type>[optional scope][!]: <description>`, with the description starting lowercase (for example, `docs(cv): add 2026 contract role`). This is the one place sentence case doesn't apply.
 - Add `!` **only** for a breaking change: a change that breaks existing links to the site, such as removing a page or changing its URL. Don't add it to every commit.
 - Pull requests are squash merged, so the PR title becomes the commit on `main`. Keep the title in the same format.
+- Every PR description needs a filled-in **How to test** section (a required check enforces it). When you open or update a PR, write concrete steps, such as the `npm start` URL to open and what to look for.
 
 ## Writing style: sentence-case headings
 

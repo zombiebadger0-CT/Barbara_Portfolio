@@ -87,6 +87,22 @@ Three places check the format:
 - **On the pull request:** the PR title check runs when a title is edited.
   Pull requests are squash merged, so the title becomes the commit on `main`.
 
+## Pull request requirements
+
+Branch protection on `main` blocks merging until every check passes. That
+includes two checks on the pull request itself
+(`.github/workflows/pr-checks.yml`):
+
+- **PR title follows Conventional Commits** (see the previous section).
+- **PR description has testing steps:** the **How to test** section of the
+  description must list how to confirm the change works, even if it's only
+  "run `npm start` and open the changed page." The template's instructions,
+  which are HTML comments, don't count.
+
+When the Docs checks workflow opens a pull request for you, the pull request
+checks don't start until you edit the description. Fill in **How to test** and
+save, and both checks run.
+
 The rules are in `commitlint.config.mjs`.
 
 To run the accessibility check locally (requires Google Chrome):

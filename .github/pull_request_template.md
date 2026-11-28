@@ -11,6 +11,15 @@ Add "!" only if the change breaks existing links (a page is removed or its URL c
 
 <!-- What does this change, and why? -->
 
+## How to test
+
+<!--
+Required: a check fails until this section has real steps. List how a reviewer
+can confirm the change works, even if it's simple. For example:
+1. Run `npm start` and open http://localhost:3000/cv.
+2. Check that the new role appears at the top of the Experience section.
+-->
+
 ## Type of change
 
 - [ ] New writing sample
