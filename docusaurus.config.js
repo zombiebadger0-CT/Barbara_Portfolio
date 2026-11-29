@@ -25,7 +25,7 @@ const config = {
   title: 'Barbara Morach Portfolio',
   tagline:
     'Senior Technical Writer | Product Enablement Content | Knowledge Base Manager',
-  favicon: 'img/logo.svg',
+  favicon: 'img/favicon.png',
 
   future: {
     v4: true,
@@ -113,8 +113,8 @@ const config = {
         style: 'dark',
         title: 'Barbara Morach Home',
         logo: {
-          alt: 'Barbara Morach monogram',
-          src: 'img/logo.svg',
+          alt: 'Barbara Morach cat logo',
+          src: 'img/favicon.png',
         },
         items: [
           {to: '/about', label: 'About', position: 'right'},
