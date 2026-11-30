@@ -8,7 +8,7 @@ sidebar_position: 6
 
 In addition to this site and its [GitHub repo](https://github.com/zombiebadger0-CT/Barbara_Portfolio), I build and maintain other documentation sites.
 
-## CT Shelter Cats
+## Connecticut Cat Shelters
 
 ### Background
 
