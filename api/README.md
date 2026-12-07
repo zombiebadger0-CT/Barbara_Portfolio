@@ -1,4 +1,4 @@
-# Cat Shelter API
+# Cat shelter API
 
 A small REST API that serves sample data about five shelter cats. It's the working example behind the API documentation on [barbaramorach.me](https://barbaramorach.me).
 
