@@ -1,0 +1,5 @@
+# Installed packages
+node_modules
+
+# Temporary files Wrangler creates while the API runs on your computer
+.wrangler

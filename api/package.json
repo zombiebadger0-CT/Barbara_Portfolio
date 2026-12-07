@@ -1,0 +1,12 @@
+{
+  "name": "cat-shelter-api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A small sandbox REST API for the portfolio's API documentation example.",
+  "scripts": {
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
+  }
+}

@@ -1,0 +1,14 @@
+# Settings for Wrangler, Cloudflare's tool for running and deploying Workers.
+# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+# The Worker's name in your Cloudflare account.
+name = "cat-shelter-api"
+
+# The file that handles every request.
+main = "src/index.js"
+
+# Which version of the Workers runtime to use. Keeps behavior stable over time.
+compatibility_date = "2026-12-01"
+
+# Don't send usage statistics to Cloudflare.
+send_metrics = false
