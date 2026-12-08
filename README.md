@@ -4,13 +4,20 @@ My technical writing portfolio, built with [Docusaurus](https://docusaurus.io/).
 
 ## Where content goes
 
-| Page      | URL          | Edit this                     |
-| --------- | ------------ | ----------------------------- |
-| Homepage  | `/`          | `src/pages/index.js`          |
-| About     | `/about`     | `src/pages/about.md`          |
-| CV        | `/cv`        | `cv/cv.md`                    |
-| Portfolio | `/portfolio` | Markdown files in `docs/`     |
-| Blog      | `/blog`      | Markdown files in `blog/`     |
+| Page          | URL                                             | Edit this                 |
+| ------------- | ----------------------------------------------- | ------------------------- |
+| Homepage      | `/`                                             | `src/pages/index.js`      |
+| About         | `/about`                                        | `src/pages/about.md`      |
+| CV            | `/cv`                                           | `cv/cv.md`                |
+| Portfolio     | `/portfolio`                                    | Markdown files in `docs/` |
+| Blog          | `/blog`                                         | Markdown files in `blog/` |
+| API reference | `/portfolio/api-docs/cat-shelter-api/reference` | `api/openapi.yaml`        |
+
+The API reference pages are generated from `api/openapi.yaml` every time you
+run `npm start` or `npm run build`, so don't edit the files in
+`docs/api-docs/cat-shelter-api/reference/`. They aren't committed. To
+regenerate them by hand, run `npm run gen:api`. The API itself is in `api/`;
+see `api/README.md`.
 
 Theme colors are in `src/css/custom.css`. Navigation, footer, and site
 title are in `docusaurus.config.js`.

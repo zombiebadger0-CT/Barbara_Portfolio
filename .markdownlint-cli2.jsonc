@@ -16,5 +16,5 @@
     "MD037": false
   },
   "globs": ["**/*.{md,mdx}"],
-  "ignores": ["**/node_modules/**", "**/.wrangler/**", "build/**", ".docusaurus/**", "templates/**", ".github/**"]
+  "ignores": ["**/node_modules/**", "**/.wrangler/**", "docs/api-docs/cat-shelter-api/reference/**", "build/**", ".docusaurus/**", "templates/**", ".github/**"]
 }

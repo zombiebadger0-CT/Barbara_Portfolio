@@ -22,3 +22,6 @@ yarn-error.log*
 # Vale style packages (downloaded by `vale sync`)
 .github/styles/*
 !.github/styles/config/
+
+# API reference pages generated from api/openapi.yaml (npm run gen:api)
+/docs/api-docs/cat-shelter-api/reference

@@ -1,0 +1,271 @@
+# OpenAPI description of the cat shelter API.
+#
+# This file is the single source for the API reference pages on the portfolio
+# site. During the build, docusaurus-plugin-openapi-docs turns it into one
+# page per endpoint (see docusaurus.config.js). Edit the descriptions here,
+# not in the generated pages.
+#
+# Spec: https://spec.openapis.org/oas/v3.1.0
+
+openapi: 3.1.0
+
+info:
+  title: Cat shelter API
+  version: 1.0.0
+  summary: A sandbox REST API for a small cat shelter.
+  description: |
+    The cat shelter API lists the cats at a small shelter, and lets you add and remove cats.
+
+    This is a sandbox API. The shelter always has the same five cats. When you
+    add or remove a cat, the API returns a realistic response but doesn't save
+    the change, so you can experiment freely.
+
+    The API doesn't need authentication. Every response is JSON.
+  contact:
+    name: Barbara Morach
+    url: https://barbaramorach.me
+  license:
+    name: All rights reserved
+
+servers:
+  - url: https://api.barbaramorach.me
+    description: Live sandbox
+
+tags:
+  - name: Cats
+    description: List, get, add, and remove shelter cats.
+
+paths:
+  /cats:
+    get:
+      operationId: listCats
+      tags: [Cats]
+      summary: List all cats
+      description: Returns every cat at the shelter, in ID order.
+      responses:
+        '200':
+          description: The list of cats.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatList'
+              example:
+                count: 2
+                cats:
+                  - id: 1
+                    name: Biscuit
+                    age: 3
+                    color: orange tabby
+                  - id: 2
+                    name: Mochi
+                    age: 1
+                    color: white
+
+    post:
+      operationId: addCat
+      tags: [Cats]
+      summary: Add a cat
+      description: |
+        Adds a cat to the shelter and returns it with its new ID.
+
+        Sandbox: the API returns the new cat, but doesn't save it. A later
+        `GET /cats` request still lists the original five cats.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewCat'
+            example:
+              name: Toast
+              age: 4
+              color: brown tabby
+      responses:
+        '201':
+          description: The cat was added. The response contains the new cat.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cat'
+              example:
+                id: 6
+                name: Toast
+                age: 4
+                color: brown tabby
+        '400':
+          description: |
+            The request body isn't valid JSON (`invalid_json`), or a field is
+            missing or has the wrong type (`invalid_cat`).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                missingName:
+                  summary: The name field is missing
+                  value:
+                    error: invalid_cat
+                    message: The "name" field is required and must be text, for example "Biscuit".
+                wrongAgeType:
+                  summary: The age is text instead of a number
+                  value:
+                    error: invalid_cat
+                    message: The "age" field is required and must be a whole number of 0 or more, for example 3.
+                invalidJson:
+                  summary: The body isn't valid JSON
+                  value:
+                    error: invalid_json
+                    message: The request body isn't valid JSON. Check for missing quotes, commas, or braces.
+
+  /cats/{id}:
+    parameters:
+      - $ref: '#/components/parameters/CatId'
+
+    get:
+      operationId: getCat
+      tags: [Cats]
+      summary: Get a cat
+      description: Returns one cat by its ID.
+      responses:
+        '200':
+          description: The cat.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cat'
+              example:
+                id: 1
+                name: Biscuit
+                age: 3
+                color: orange tabby
+        '400':
+          $ref: '#/components/responses/InvalidId'
+        '404':
+          $ref: '#/components/responses/CatNotFound'
+
+    delete:
+      operationId: removeCat
+      tags: [Cats]
+      summary: Remove a cat
+      description: |
+        Removes a cat from the shelter, for example when the cat is adopted.
+        A successful request returns `204 No Content` with an empty body.
+
+        Sandbox: the API confirms the removal, but doesn't remove the cat. A
+        later `GET /cats/{id}` request still returns it.
+      responses:
+        '204':
+          description: The cat was removed. The response has no body.
+        '400':
+          $ref: '#/components/responses/InvalidId'
+        '404':
+          $ref: '#/components/responses/CatNotFound'
+
+components:
+  parameters:
+    CatId:
+      name: id
+      in: path
+      required: true
+      description: Enter the cat's ID, a whole number of 1 or more.
+      schema:
+        type: integer
+        minimum: 1
+      example: 1
+
+  schemas:
+    Cat:
+      type: object
+      description: A cat at the shelter.
+      required: [id, name, age, color]
+      properties:
+        id:
+          type: integer
+          description: The cat's unique ID, assigned by the API.
+          example: 1
+        name:
+          type: string
+          description: The cat's name.
+          example: Biscuit
+        age:
+          type: integer
+          minimum: 0
+          description: The cat's age in years.
+          example: 3
+        color:
+          type: string
+          description: The cat's coat color. If no color was given when the cat was added, the value is `unknown`.
+          example: orange tabby
+
+    NewCat:
+      type: object
+      description: The details of a cat to add.
+      required: [name, age]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          description: The cat's name. Can't be empty.
+          example: Toast
+        age:
+          type: integer
+          minimum: 0
+          description: The cat's age in whole years. Use `0` for kittens under one year old.
+          example: 4
+        color:
+          type: string
+          description: Optional. The cat's coat color. If you leave it out, the API uses `unknown`.
+          example: brown tabby
+
+    CatList:
+      type: object
+      description: A list of cats.
+      required: [count, cats]
+      properties:
+        count:
+          type: integer
+          description: The number of cats in the list.
+          example: 5
+        cats:
+          type: array
+          description: The cats, in ID order.
+          items:
+            $ref: '#/components/schemas/Cat'
+
+    Error:
+      type: object
+      description: |
+        The body of every error response. Use `error` in your code to decide
+        what to do, and show `message` to people.
+      required: [error, message]
+      properties:
+        error:
+          type: string
+          description: A short code for the type of error. The codes don't change.
+          enum: [invalid_id, invalid_json, invalid_cat, not_found, method_not_allowed]
+          example: not_found
+        message:
+          type: string
+          description: A sentence that explains the error and what to do next. The wording can change.
+          example: No cat with ID 99 exists. To see all cats, send GET /cats.
+
+  responses:
+    InvalidId:
+      description: The ID in the path isn't a whole number.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: invalid_id
+            message: '"abc" isn''t a valid cat ID. Use a whole number, for example GET /cats/1.'
+
+    CatNotFound:
+      description: No cat has this ID.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: not_found
+            message: No cat with ID 99 exists. To see all cats, send GET /cats.
