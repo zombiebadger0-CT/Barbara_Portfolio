@@ -12,3 +12,9 @@ compatibility_date = "2026-12-01"
 
 # Don't send usage statistics to Cloudflare.
 send_metrics = false
+
+# The public address for the API. "custom_domain = true" tells Cloudflare to
+# create the DNS record and HTTPS certificate for this address automatically.
+[[routes]]
+pattern = "api.barbaramorach.me"
+custom_domain = true

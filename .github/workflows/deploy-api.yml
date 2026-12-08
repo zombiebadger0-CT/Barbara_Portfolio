@@ -1,0 +1,70 @@
+# Deploy the cat shelter API to Cloudflare Workers
+#
+# Runs when a pull request that changes the api folder is merged into main
+# (or manually from the Actions tab). Publishes the API at
+# https://api.barbaramorach.me.
+#
+# Uses two repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   A Cloudflare API token limited to Workers on the
+#                          barbaramorach.me zone. It expires after one year;
+#                          see api/README.md for how to renew it.
+#   CLOUDFLARE_ACCOUNT_ID  The Cloudflare account that owns the Worker.
+
+name: Deploy API
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'api/**'
+      - '.github/workflows/deploy-api.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never cancel a deployment partway through; queue the next one instead.
+concurrency:
+  group: api-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Cloudflare
+    runs-on: ubuntu-latest
+    environment:
+      name: cloudflare-api
+      url: https://api.barbaramorach.me
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      # Installs the exact Wrangler version from api/package-lock.json.
+      - run: npm ci
+        working-directory: api
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: api
+          command: deploy
+      # Fails the run if the live API doesn't answer as expected.
+      # A new custom domain can take a minute or two to start working, so retry.
+      - name: Check the live API
+        run: |
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            status=$(curl -s -o /dev/null -w '%{http_code}' https://api.barbaramorach.me/cats/1 || true)
+            if [ "$status" = "200" ]; then
+              echo "The live API answered GET /cats/1 with 200 OK."
+              exit 0
+            fi
+            echo "Attempt $attempt: got status $status. Waiting 30 seconds."
+            sleep 30
+          done
+          echo "The live API didn't answer with 200 OK after 10 attempts."
+          exit 1
