@@ -22,7 +22,7 @@ Product Enablement Manager and Senior Technical Writer who builds and manages AI
 
 ## Skills
 
-GenAI / LLM Documentation Workflows • AI-Assisted Codebase Analysis • AI-Assisted Prototyping • AI-Ready Knowledge Management & Intelligent Search • Documentation KPIs & Data-Driven Content Audits • Observability & Support Trend Analysis (Datadog, Intercom) • Regulatory Compliance Documentation (ISO 13485, ISO 9001, 21 CFR) • Knowledge & Content Governance • Release Readiness • Documentation Standards & Style Guides • Documentation Strategy, Lifecycle & Information Architecture • Technical Enablement & Training Development • Cross-Functional Partnership (Product, Customer Support, Sales, Marketing)
+GenAI / LLM Documentation Workflows • AI-Assisted Codebase Analysis • AI-Assisted Prototyping • AI-Ready Information Architecture & Intelligent Search • Documentation KPIs & Data-Driven Content Audits • Observability & Support Trend Analysis (Datadog, Intercom) • Regulatory Compliance Documentation (ISO 13485, ISO 9001, 21 CFR) • Knowledge & Content Governance • Release Readiness & Release Communications • Docs-as-Code & PR Pipelines • Documentation Standards & Style Guides • Documentation Strategy, Lifecycle & Information Architecture • Audience Analysis • Technical Enablement & Adoption Strategy • Training Development • Product Backlog Management • User Stories & Acceptance Criteria • Requirements Analysis • Scrum / Agile Ceremonies • Go-to-Market Alignment • Cross-Functional Partnership & Dependency Management (Product, Engineering, SDET, Customer Success & Support, Sales, Marketing)
 
 ## Professional experience
 
@@ -30,24 +30,28 @@ GenAI / LLM Documentation Workflows • AI-Assisted Codebase Analysis • AI-Ass
 
 _Remote | 09/2022–10/2026_
 
-- Designed and executed the organization's GenAI technical writing roadmap, using LLMs to streamline documentation workflows and scale content production.
-- Used Claude Code to inventory nearly 800 in-app strings (errors, toasts, CTAs, tooltips) by string display location, trigger, and audience, then hand-edited them to establish patterns for Vale-driven automated cleanup and a UI style guide.
-- Established documentation KPIs and data-driven audits from Datadog observability data and Intercom reporting and chat conversations, identifying content gaps to improve self-service adoption and ticket deflection.
+- Designed and executed the GenAI technical writing roadmap, using LLMs to streamline workflows and scale content production.
+- Set documentation KPIs and audits from Datadog observability data and Intercom reporting and chats, closing content gaps to improve self-service adoption and ticket deflection, and used customer feedback to set backlog priorities.
 - Won cross-functional buy-in for a feature release management process in Jira and Confluence with formal documentation governance gates, connecting Product, Professional Services, Marketing, and Sales go-to-market goals to shipped functionality.
-- Guided a 3-person cross-functional Customer Success team in structuring knowledge bases and online help for AI-ready search and automated retrieval, owning the workflow and reviewing the output.
+- Guided a 3-person cross-functional Customer Success team in structuring knowledge bases and online help for AI-ready search and automated retrieval, owning the workflow, reviewing output, and triaging inbound customer doc feedback.
 - Pioneered AI-assisted code analysis, reading the codebase to learn how features work, answer questions from Product, Customer Success, and customers, and document architectural changes.
-- Owned enterprise content strategy across multiple product portfolios, launching two net-new online help systems in MadCap Flare (single-source structured content) and Intercom that cover complex RFI / RFP workflows for procurement and supplier users.
+- Used Claude Code to inventory nearly 800 in-app strings (errors, toasts, CTAs, tooltips) by code location, trigger, and audience, then hand-edited them to set patterns for Vale-driven automated cleanup and a UI style guide.
+- Owned enterprise content strategy across multiple product portfolios, launching two net-new online help systems in MadCap Flare and Intercom that cover complex RFI / RFP workflows for procurement and supplier users.
 - Managed API integration documentation using Postman and Swagger, reducing customers' need for engineering support.
-- Owned end-to-end UX content strategy, taxonomy, and in-app microcontent, creating consistency and eliminating redundancy.
-- Acted as de facto Product Manager for feature roadmaps and rapid prototyping, using Claude Design and Lovable to align engineering execution with user experience requirements.
+- Owned UX content strategy, taxonomy, and in-app microcontent with Product and UX in Figma, eliminating redundancy.
+- Acted as de facto Product Manager, owning and prioritizing the Jira backlog, writing user stories, acceptance criteria, and specs, breaking epics into stories for PI planning, and prototyping in Claude Design and Lovable.
+- Groomed tickets to fill missing requirements, ran pre-refinement and retrospectives, and co-ran sprint refinement.
+- Tested each feature against its acceptance criteria while updating docs, catching bugs beyond the happy path.
+- Updated stakeholders on squad progress, risks, and blockers in weekly commercialization meetings.
+- Managed cross-team dependencies with the data team so customer-facing reports used shared pipelines and numbers matched.
 
 ### Senior technical writer | ZAGENO Inc
 
 _Remote | 07/2021–06/2022_
 
-- Reshaped release processes around the needs of downstream teams (Sales, Professional Services, Customer Support, Marketing), creating a single source of truth for release enablement through a new communications strategy spanning interactive product demos, pre-release briefs, and patch notes.
-- Collaborated with Product Leadership to deploy standardized specification and ticket templates, improving searchability, tracking, and information reuse across technical teams.
-- Aligned documentation and product development workflows with agile practices, keeping deliverables in step with sprints.
+- Reshaped release processes around downstream teams (Sales, Professional Services, Support, Marketing), building one source of truth for release enablement: interactive demos, pre-release briefs, and patch notes shared via email and Slack.
+- Collaborated with Product Leadership to deploy standardized specification and ticket templates (user stories, testing requirements, acceptance criteria), improving searchability, tracking, and reuse across technical teams.
+- Joined backlog refinement and sprint planning to keep documentation deliverables in step with agile sprints.
 
 ### Senior technical writer | ECI Software Solutions/Shoptech
 
@@ -56,10 +60,10 @@ _Remote | 09/2018–07/2021_
 - Independently led a full audit of 148 MadCap Flare (single-source structured content) online help articles, unifying format and voice and filling information gaps, which increased traffic and reduced support tickets.
 - Routed new online help articles and updates through GitHub for team review, merge, and publication in a docs-as-code process.
 - Restructured the online help information architecture around user tasks, helping customers navigate and find answers faster.
-- Built and maintained test data for documentation, sales, and QA, enabling accurate screenshots, demos, and test coverage without relying on production data.
+- Built test data for documentation, sales, and QA, enabling accurate screenshots, demos, and tests without production data.
 - Partnered with QA to build repeatable UAT workflows, standardizing release testing and improving bug detection.
-- Scripted training and how-to videos for the LMS, broadening customer learning options and improving new feature adoption.
-- Improved online help accessibility by adding image alt text and adjusting the color palette, aligning with WCAG standards for customers with visual impairments.
+- Scripted training and how-to videos for LMS course development, broadening customer learning and improving feature adoption.
+- Improved online help accessibility with image alt text and a WCAG-aligned color palette for customers with visual impairments.
 
 ### Senior technical writer, contractor | Z-Medica
 
@@ -75,14 +79,15 @@ _Wallingford, CT | 09/2017–09/2018_
 _Wilton, CT | 04/2017–09/2017_
 
 - Created manufacturing build and testing book for precision laser optics module following ISO 9001 standards.
-- Improved the build book logging format, increasing transparency between shifts and playing a key role in identifying a serious quality issue.
+- Improved the build book logging format, increasing transparency between shifts and helping catch a serious quality issue.
 
 ### Senior customer technical trainer | Protedyne / LabCorp
 
 _Windsor, CT | 03/2008–01/2017_
 
-- Developed and delivered training for 2 specialized laboratory automation programs at 9 national sites.
-- Managed ISO 9001-compliant change requests and incident reports in Salesforce.
+- Developed and delivered training on 2 lab automation programs at 9 national sites for users and superusers / site champions.
+- Managed ISO 9001-compliant change control, document change requests, and incident reports in Salesforce.
+- Delivered IQ/OQ/PQ documentation for a non-FDA validated system.
 - Served as customer advocate, building the buy-in needed for rapid user adoption.
 
 ### Technical writer, contractor | ISO-NE
@@ -98,7 +103,7 @@ _Groton, CT | 01/2005–01/2007_
 
 - Monitored clinical software product specifications and test plans for 21 CFR compliance.
 - Managed throughput and output standards for a 3-person technical writing team and scaled up an offshore testing team, delivering high-quality SDLC documentation on time and in scope.
-- Coordinated the roadmap and release schedule for 12 international software maintenance engineers, reducing system downtime to once a month.
+- Coordinated the roadmap and releases for 12 international maintenance engineers, cutting system downtime to once a month.
 - Developed the training plan and materials for two in-house applications, directed the initial on-site training in Japan, and implemented train-the-trainer to support fast scaling and adoption.
 
 ## Technical proficiencies
@@ -107,8 +112,8 @@ _Groton, CT | 01/2005–01/2007_
 
 - **AI & LLM:** Claude; Claude Design; Claude Code; ChatGPT; Model Context Protocol (MCP); Lovable; Figma Make
 - **Analytics & Observability:** Datadog; Intercom Reporting; Snowflake via Claude
-- **Authoring & Knowledge Base:** MadCap Flare; Intercom; Confluence; HTML, CSS, Markdown
-- **Developer & API:** VS Code; GitHub; Docker; Postman; Swagger; LaunchDarkly; Signadot
+- **Authoring & Knowledge Base:** MadCap Flare; Intercom; Confluence; HTML, CSS, Markdown; Docusaurus; Vale / Style Linters
+- **Developer & API:** VS Code; GitHub; Docker; Postman; Swagger; LaunchDarkly; Signadot; Conventional Commits; AI-Enabled PR Pipelines
 - **Workflow & Collaboration:** Jira; Slack; Zoom; Miro; Microsoft Office
 - **Design & Training Media:** Figma; Canva; Snagit; Loom; Tango; Adobe Acrobat
 
@@ -116,7 +121,7 @@ _Groton, CT | 01/2005–01/2007_
 
 - **Knowledge Base & Product:** Knowledge Base Articles; Content Audits; User Guides; UX Content & Microcontent; Persona-Based Documentation; Agile/Scrum Product Documentation
 - **Regulated & Quality:** 21 CFR; ISO 13485; ISO 9001; NERC CIP Standards; 18 CFR Part 40; SOPs and Work Instructions; User Acceptance Testing (UAT); Factory Acceptance Testing (FAT)
-- **Enablement & Release:** Training Materials; Video Scripts; Release Notes; Release Communications; Marketing Materials Editing
+- **Enablement & Release:** Training Materials; Video Scripts; Release Notes; Release Communications; Pre-Release Briefs; Patch Notes; Interactive Product Demos; Marketing Materials Editing
 - **Developer & Structured Authoring:** API Documentation; Docs-as-Code; DITA / XML; Single-Source Content
 
 ### Industries and products
