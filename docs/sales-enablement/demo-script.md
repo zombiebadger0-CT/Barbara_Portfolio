@@ -35,7 +35,7 @@ Every version of the demo comes back to three messages:
    4. The [Cat shelter API case study](../api-docs/cat-shelter-api/index.md)
    5. The [List all cats](../api-docs/cat-shelter-api/reference/list-cats.api.mdx) reference page
    6. [User guides and posters](../printed-documentation.mdx)
-   7. [Marketing collateral](../marketing-collateral.mdx)
+   7. The [Portfolio battle card](battle-card.md)
    8. The [CV](/cv)
 3. Check that the site loads and that the API responds. Open `https://api.barbaramorach.me/cats` in a browser. You should see a list of five cats.
 4. Turn off notifications, close unrelated tabs, and zoom the browser to 125% so text is readable on a shared screen.
@@ -48,7 +48,7 @@ Every version of the demo comes back to three messages:
 | 1 | The home page | "I'm a senior technical writer and product enablement manager. I built this site the way engineering teams ship software, so the site itself is a sample." |
 | 2 | The docs-as-code pipeline page | "Every change goes through a pull request and automated checks for spelling, style, broken links, and accessibility before it's published. I built the pipeline with Claude Code." |
 | 3 | The Cat shelter API case study | "This is a live API that I documented from one OpenAPI file, so the reference can't drift from the API. Every example is real output." |
-| 4 | User guides and posters | "I've also written regulated print documentation: nine site-specific versions of a robotics manual, single-sourced." |
+| 4 | The Sales enablement samples page | "I also build sales enablement. These samples treat my portfolio as the product: buyer personas, a demo script, and a one-page battle card. This walkthrough follows that script." |
 | 5 | The CV | "Everything's summarized in my CV, with recommendations from coworkers. Which of these is closest to the work your team needs?" |
 
 The question at the end of step 5 turns the demo into a conversation. Use the answer to choose where to go deeper.
@@ -89,13 +89,13 @@ The question at the end of step 5 turns the demo into a conversation. Use the an
 
 **Say:** "This is a regulated print project: user manuals for Propel, a robotic system that processes clinical specimens for LabCorp. I ran the system myself and interviewed the engineers. I wrote two manuals, one for operators and one for super users who handled error recovery on weekends without a technician on site. The system was installed at nine sites with different layouts, so I single-sourced the content and kept site-specific sections separate."
 
-**Transition:** "I also write for buyers, not only users."
+**Transition:** "I also write for the teams who sell the product."
 
-### 5. Marketing collateral (1 minute)
+### 5. Sales enablement samples (1 minute)
 
-**Show:** [Marketing collateral](../marketing-collateral.mdx). Open the first draft, then the final draft.
+**Show:** the [Sales enablement samples](index.md) page. Then open the [Portfolio battle card](battle-card.md), scroll to **Competitive alternatives**, and click **Download the one-page PDF**.
 
-**Say:** "This flyer went from a product article to a finished campaign piece in three drafts. You can see the process: structure first, then cutting and reorganizing, then the design. It went out in the integration campaign emails and in customer success outreach."
+**Say:** "At ZAGENO, I built release enablement for Sales, Professional Services, Support, and Marketing, including product demos and pre-release briefs. To show how I approach it, I treated this portfolio as the product. The personas describe the people who review it, this demo follows a script built from them, and the battle card puts both on one page that a rep can keep open during a call."
 
 ### 6. Websites and repositories (30 seconds)
 
@@ -119,9 +119,9 @@ Keep the same order, but change where you spend time. For each persona's goals a
 | --- | --- | --- | --- |
 | HR recruiter | Home page, CV, and recommendations | The Actions tab and the live API request | "Which requirements should I speak to in more detail for the hiring manager?" |
 | Hiring manager | Pipeline, the case study, and the KPI work on the CV | Websites and repositories | "What would you need to see from someone in their first 90 days?" |
-| Engineer | The Actions tab, a pull request, and the live API request | Marketing collateral | "How do your engineers and writers work together on docs today?" |
+| Engineer | The Actions tab, a pull request, and the live API request | Sales enablement samples | "How do your engineers and writers work together on docs today?" |
 | UX designer | User guides, the errors reference, and the accessibility check | The Actions tab | "Where do product text and help content get out of sync for your team?" |
-| Sales leader | Marketing collateral, this section, and the ZAGENO enablement work | The live API request | "What does your team need from documentation at each release?" |
+| Sales leader | Sales enablement samples, the battle card, and the ZAGENO enablement work on the CV | The live API request | "What does your team need from documentation at each release?" |
 
 ## Discovery questions
 
