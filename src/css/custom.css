@@ -220,3 +220,113 @@
 .navbar-sidebar .github-repo-link::after {
   display: none;
 }
+
+/* ==========================================================================
+   API reference pages (docusaurus-theme-openapi-docs)
+   The plugin's default colors don't meet the WCAG 2.1 AA contrast ratio of
+   4.5:1 against this site's light backgrounds. These overrides darken them.
+   ========================================================================== */
+
+/* The plugin's color variables, darkened. Using html:root makes these win
+   over the plugin's own :root values. */
+html:root {
+  --openapi-required: #c4161c;
+  --openapi-deprecated: #9a6700;
+  --openapi-nullable: #0757b5;
+  --openapi-code-blue: #0757b5;
+}
+
+/* "required" labels and type names in parameter and schema lists */
+html .openapi-schema__required {
+  color: #c4161c;
+}
+
+html .openapi-schema__name,
+
+html .openapi-schema__type,
+
+html .openapi-params__list-item span[style*='opacity'],
+html .openapi-explorer__form-item span[style*='opacity'] {
+  color: #57606a;
+  opacity: 1 !important;
+}
+
+/* Response code tabs (200, 400, 404): darker fills behind white text */
+html .openapi-tabs__response-code-item:not(.active) {
+  color: #57606a;
+  opacity: 1;
+}
+
+html .openapi-tabs__response-code-item.success.active {
+  background-color: #1a7f37;
+}
+
+html .openapi-tabs__response-code-item.danger.active {
+  background-color: #c4161c;
+}
+
+html .openapi-tabs__response-code-item.info.active {
+  background-color: #0757b5;
+}
+
+/* Method badges next to the endpoint path (GET, POST, DELETE) */
+html .badge--success {
+  background-color: #1a7f37;
+  border-color: #1a7f37;
+}
+
+html .badge--danger {
+  background-color: #c4161c;
+  border-color: #c4161c;
+}
+
+html .badge--info {
+  background-color: #0757b5;
+  border-color: #0757b5;
+}
+
+/* Hint text inside the request panel's input boxes. Italic and grey, so it
+   doesn't look like a value that's already filled in. Both greys keep a
+   contrast ratio above 4.5:1. */
+html .openapi-explorer__form-item-input::placeholder {
+  color: #57606a;
+  font-style: italic;
+  opacity: 1;
+}
+
+html[data-theme='dark'] .openapi-explorer__form-item-input::placeholder {
+  color: #9198a1;
+}
+
+/* List items added by the wrappers in src/theme/SchemaItem and src/theme/ParamsItem */
+html .openapi-list-item {
+  list-style: none;
+}
+
+/* Method labels in the sidebar, before each endpoint's name */
+.menu__list-item.api-method > .menu__link::before {
+  flex-shrink: 0;
+  width: 3.4rem;
+  margin-right: 0.5rem;
+  padding: 0.1rem 0;
+  border-radius: 0.25rem;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.menu__list-item.api-method.get > .menu__link::before {
+  content: 'GET';
+  background-color: #243447;
+}
+
+.menu__list-item.api-method.post > .menu__link::before {
+  content: 'POST';
+  background-color: #1a7f37;
+}
+
+.menu__list-item.api-method.delete > .menu__link::before {
+  content: 'DELETE';
+  background-color: #c4161c;
+}

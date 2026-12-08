@@ -7,6 +7,7 @@
   "ignorePaths": [
     "**/node_modules/**",
     "**/.wrangler/**",
+    "docs/api-docs/cat-shelter-api/reference/**",
     "build/**",
     ".docusaurus/**",
     "package-lock.json",

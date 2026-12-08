@@ -4,6 +4,62 @@
 import {execSync} from 'node:child_process';
 import {themes as prismThemes} from 'prism-react-renderer';
 
+// Code highlighting colors: the GitHub theme, with the colors that fail the
+// WCAG 2.1 AA contrast ratio (4.5:1) on the code block background darkened.
+const ACCESSIBLE_COLORS = {
+  '#36acaa': '#0e6b6b', // JSON property names
+  '#e3116c': '#b5104f', // strings
+  '#d73a49': '#b31d28', // keywords and function names
+  '#999988': '#5c6670', // comments
+  '#00a4db': '#0757b5', // numbers, booleans, and operators
+};
+
+const codeTheme = {
+  ...prismThemes.github,
+  styles: prismThemes.github.styles.map((entry) => ({
+    ...entry,
+    style: {
+      ...entry.style,
+      ...(entry.style.color && ACCESSIBLE_COLORS[entry.style.color.toLowerCase()]
+        ? {color: ACCESSIBLE_COLORS[entry.style.color.toLowerCase()]}
+        : {}),
+    },
+  })),
+};
+
+// Order of the generated API reference pages in the sidebar (by doc ID).
+// Without this, the sidebar would list them alphabetically.
+const API_REFERENCE_ORDER = [
+  'api-docs/cat-shelter-api/reference/cat-shelter-api',
+  'api-docs/cat-shelter-api/reference/list-cats',
+  'api-docs/cat-shelter-api/reference/get-cat',
+  'api-docs/cat-shelter-api/reference/add-cat',
+  'api-docs/cat-shelter-api/reference/remove-cat',
+];
+
+// Finds the generated "reference" folder in the sidebar, renames it, and puts
+// its pages in the order above. Every other sidebar item is left as it is.
+function organizeApiReference(items) {
+  return items.map((item) => {
+    if (item.type !== 'category') return item;
+    const isApiReference = item.items.some(
+      (child) => child.type === 'doc' && API_REFERENCE_ORDER.includes(child.id),
+    );
+    if (!isApiReference) {
+      return {...item, items: organizeApiReference(item.items)};
+    }
+    const rank = (child) => {
+      const index = API_REFERENCE_ORDER.indexOf(child.id);
+      return index === -1 ? API_REFERENCE_ORDER.length : index;
+    };
+    return {
+      ...item,
+      label: 'Cat shelter API: reference',
+      items: [...item.items].sort((a, b) => rank(a) - rank(b)),
+    };
+  });
+}
+
 // Date of the latest commit on the branch being built. On main, that is the
 // latest merged pull request. Used by the "still building" notice on the home page.
 function lastUpdatedDate() {
@@ -63,6 +119,12 @@ const config = {
           path: 'docs',
           routeBasePath: 'portfolio',
           sidebarPath: './sidebars.js',
+          // ApiItem shows API reference pages (generated from the OpenAPI file)
+          // with a "Send API Request" panel. Other pages look the same as before.
+          docItemComponent: '@theme/ApiItem',
+          async sidebarItemsGenerator({defaultSidebarItemsGenerator, ...args}) {
+            return organizeApiReference(await defaultSidebarItemsGenerator(args));
+          },
         },
         blog: {
           showReadingTime: true,
@@ -82,7 +144,27 @@ const config = {
     ],
   ],
 
+  // Styles and components for the API reference pages.
+  themes: ['docusaurus-theme-openapi-docs'],
+
   plugins: [
+    [
+      // Turns api/openapi.yaml into the API reference pages in
+      // docs/api-docs/cat-shelter-api/reference. The pages are generated before every build
+      // and aren't committed. To change them, edit api/openapi.yaml.
+      'docusaurus-plugin-openapi-docs',
+      {
+        id: 'openapi',
+        docsPluginId: 'classic',
+        config: {
+          catShelter: {
+            specPath: 'api/openapi.yaml',
+            outputDir: 'docs/api-docs/cat-shelter-api/reference',
+            sidebarOptions: {groupPathsBy: 'tag'},
+          },
+        },
+      },
+    ],
     [
       // The CV section is a second docs section, so it gets its own
       // left sidebar and Previous/Next buttons, like the Portfolio.
@@ -170,8 +252,15 @@ const config = {
         ],
         copyright: `© 2026 Barbara Morach. All rights reserved.`,
       },
+      // Code sample tabs on the API reference pages. curl comes first because
+      // the tutorial uses it.
+      languageTabs: [
+        {highlight: 'bash', language: 'curl', logoClass: 'curl'},
+        {highlight: 'python', language: 'python', logoClass: 'python'},
+        {highlight: 'javascript', language: 'nodejs', logoClass: 'nodejs'},
+      ],
       prism: {
-        theme: prismThemes.github,
+        theme: codeTheme,
       },
     }),
 };

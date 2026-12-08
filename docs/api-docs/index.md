@@ -1,15 +1,14 @@
 ---
 title: API documentation samples
+description: REST API documentation samples. Each sample has a case study and developer documentation for a live API.
 ---
 
 # API documentation samples
 
-These samples show how I document REST APIs: endpoint references, request and response examples, parameters, and error handling.
+These samples show how I document REST APIs. Each sample has a case study that explains the documentation decisions, and the developer documentation itself: a quickstart, an errors reference, and an endpoint reference generated from an OpenAPI file.
 
-_Samples coming soon._
+## [Cat shelter API: case study](cat-shelter-api/index.md)
 
-{/*
-To add a sample, create a new .md file in this folder (docs/api-docs/).
-It appears in the sidebar under "API Documentation Samples" automatically.
-Use sidebar_position in the file's front matter to control the order.
-*/}
+A small, live REST API that I built and documented with [Claude Code](https://claude.com/claude-code). The case study covers the documentation decisions, how I used Claude Code, and the problems that automated checks found and fixed.
+
+The [developer documentation](cat-shelter-api/overview.md) includes an overview, a quickstart, an errors reference, and an API reference with a panel for sending live requests.
