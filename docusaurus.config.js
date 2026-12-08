@@ -54,7 +54,7 @@ function organizeApiReference(items) {
     };
     return {
       ...item,
-      label: 'Cat shelter API: Reference',
+      label: 'Cat shelter API: reference',
       items: [...item.items].sort((a, b) => rank(a) - rank(b)),
     };
   });

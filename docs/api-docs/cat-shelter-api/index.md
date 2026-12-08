@@ -1,9 +1,9 @@
 ---
-title: "Cat shelter API: Case study"
+title: "Cat shelter API: case study"
 description: How I planned, built, and documented a live sandbox REST API with Claude Code, and the documentation decisions behind it.
 ---
 
-# Cat shelter API: Case study
+# Cat shelter API: case study
 
 I built a small REST API and its developer documentation with [Claude Code](https://claude.com/claude-code), an AI coding agent. This page explains the decisions behind the documentation and how I used Claude Code to build and review it.
 

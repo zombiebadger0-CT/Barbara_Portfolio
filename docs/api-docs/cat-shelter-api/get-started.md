@@ -1,10 +1,10 @@
 ---
-title: "Cat shelter API: Get started"
+title: "Cat shelter API: get started"
 sidebar_position: 2
 description: Send your first requests to the cat shelter API with curl. List cats, get a cat, add a cat, and handle a 404 error.
 ---
 
-# Cat shelter API: Get started
+# Cat shelter API: get started
 
 This quickstart shows you how to send requests to the cat shelter API with curl. You list all cats, get one cat, add a cat, and handle an error.
 

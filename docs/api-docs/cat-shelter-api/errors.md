@@ -1,10 +1,10 @@
 ---
-title: "Cat shelter API: Errors"
+title: "Cat shelter API: errors"
 sidebar_position: 3
 description: Error codes returned by the cat shelter API, their causes, example responses, and how to handle them in your code.
 ---
 
-# Cat shelter API: Errors
+# Cat shelter API: errors
 
 The cat shelter API uses standard HTTP status codes. A `2xx` status means that the request succeeded. A `4xx` status means that the request has a problem that you need to fix before you retry it.
 

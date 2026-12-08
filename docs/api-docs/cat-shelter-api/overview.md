@@ -1,10 +1,10 @@
 ---
-title: "Cat shelter API: Overview"
+title: "Cat shelter API: overview"
 sidebar_position: 1
 description: The cat shelter API is a sandbox REST API for listing, getting, adding, and removing cats. Base URL, endpoints, request format, and sandbox behavior.
 ---
 
-# Cat shelter API: Overview
+# Cat shelter API: overview
 
 The cat shelter API is a REST API for managing the cats at a shelter. Use it to list cats, get a cat by ID, add a cat, and remove a cat.
 
