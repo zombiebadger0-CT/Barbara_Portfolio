@@ -69,6 +69,34 @@ You need [Node.js](https://nodejs.org/) 20 or later.
 
 1. To stop the API, go back to the first terminal and press <kbd>Control</kbd>+<kbd>C</kbd>.
 
+## How the API is deployed
+
+The live API is at <https://api.barbaramorach.me>.
+
+When a pull request that changes the `api` folder is merged into `main`, the **Deploy API** workflow (`.github/workflows/deploy-api.yml`) publishes it to Cloudflare. Then it requests `GET /cats/1` from the live API and fails if the response isn't `200 OK`.
+
+To deploy without a code change, open the repository's **Actions** tab, select **Deploy API**, and click **Run workflow**.
+
+The workflow uses two repository secrets:
+
+| Secret | What it is |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | A Cloudflare API token that can only edit Workers on the `barbaramorach.me` zone. |
+| `CLOUDFLARE_ACCOUNT_ID` | The ID of the Cloudflare account that owns the Worker. |
+
+## Renew the API token
+
+The Cloudflare API token expires one year after it's created. When it expires, the **Deploy API** workflow fails with an authentication error, but the live API keeps working.
+
+To renew the token:
+
+1. In Cloudflare, go to **User settings** > **API tokens** and create a token with the **Edit Cloudflare Workers** policy. Limit it to your account and the `barbaramorach.me` zone.
+1. Copy the new token.
+1. In GitHub, go to the repository's **Settings** > **Secrets and variables** > **Actions**.
+1. Next to `CLOUDFLARE_API_TOKEN`, click the pencil icon, paste the new token, and click **Update secret**.
+1. In Cloudflare, delete the old token.
+1. To check that the new token works, run the **Deploy API** workflow from the **Actions** tab.
+
 ## Files
 
 | File | What it contains |
