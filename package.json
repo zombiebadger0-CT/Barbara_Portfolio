@@ -22,7 +22,8 @@
     "test:a11y": "node scripts/check-accessibility.mjs",
     "clean:branches": "node scripts/clean-branches.mjs",
     "prepare": "husky",
-    "lint:commits": "commitlint --from origin/main --to HEAD --verbose"
+    "lint:commits": "commitlint --from origin/main --to HEAD --verbose",
+    "pdf:battle-card": "node scripts/build-battle-card-pdf.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
@@ -44,8 +45,10 @@
     "@docusaurus/types": "3.10.2",
     "cspell": "^10.5.1",
     "husky": "^9.1.7",
+    "markdown-it": "15.0.3",
     "markdownlint-cli2": "^0.24.1",
-    "pa11y-ci": "5.0.0"
+    "pa11y-ci": "5.0.0",
+    "puppeteer": "25.18.1"
   },
   "browserslist": {
     "production": [
