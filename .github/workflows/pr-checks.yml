@@ -5,8 +5,12 @@
 #     so it must follow Conventional Commits (rules in commitlint.config.mjs).
 #   - How to test: the description must explain how to test the change
 #     (see scripts/check-pr-body.mjs).
+#   - PDFs: a page with a downloadable PDF (the CV and the battle card) can't
+#     change unless its PDF changes too (see scripts/check-pdfs.mjs). The
+#     "pdf-not-needed" label skips this for web-only edits.
 #
-# Runs whenever the title or description is edited, and on every push.
+# Runs whenever the title or description is edited, a label is added or
+# removed, and on every push.
 #
 # A pull request opened by the Docs checks workflow doesn't start this workflow
 # right away (GitHub doesn't let workflows trigger each other). Because both
@@ -17,7 +21,7 @@ name: Pull request checks
 
 on:
   pull_request:
-    types: [opened, edited, reopened, synchronize]
+    types: [opened, edited, reopened, synchronize, labeled, unlabeled]
 
 permissions:
   contents: read
@@ -53,3 +57,24 @@ jobs:
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: node scripts/check-pr-body.mjs
+
+  pdfs:
+    name: PDFs are up to date
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Full history, so the check can compare this branch with main.
+          fetch-depth: 0
+      - name: Check that changed pages have updated PDFs
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha }}
+          PDF_NOT_NEEDED: ${{ contains(github.event.pull_request.labels.*.name, 'pdf-not-needed') }}
+        run: node scripts/check-pdfs.mjs
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check that the battle card fits on one page
+        run: node scripts/build-battle-card-pdf.mjs --check
