@@ -147,6 +147,10 @@
   transform: translateY(-2px);
 }
 
+.featuredCard {
+  margin-bottom: 1.25rem;
+}
+
 .cardTitle {
   margin-bottom: 0.5rem;
   font-size: 1.35rem;

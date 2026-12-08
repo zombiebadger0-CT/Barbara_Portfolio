@@ -2,7 +2,6 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
-import BuildNotice from '@site/src/components/BuildNotice';
 import styles from './index.module.css';
 
 const sections = [
@@ -65,11 +64,34 @@ function Banner() {
   );
 }
 
+// Featured tile shown above the section cards.
+const featured = {
+  title: 'How I made this page (docs-as-code)',
+  to: '/portfolio/docs-as-code-pipeline',
+  text: 'How I built this website, the tools I used, and the workflows I created.',
+  linkText: 'See the docs-as-code pipeline',
+};
+
+function FeaturedCard() {
+  const {title, to, text, linkText} = featured;
+  return (
+    <Link to={to} className={`${styles.card} ${styles.featuredCard}`}>
+      <Heading as="h2" className={styles.cardTitle}>
+        {title}
+      </Heading>
+      <p className={styles.cardText}>{text}</p>
+      <span className={styles.cardLink}>
+        {linkText} <span aria-hidden="true">→</span>
+      </span>
+    </Link>
+  );
+}
+
 function SectionCards() {
   return (
     <section className={styles.sections}>
       <div className="container">
-        <BuildNotice />
+        <FeaturedCard />
         <div className={styles.grid}>
           {sections.map(({title, to, text}) => (
             <Link key={title} to={to} className={styles.card}>
