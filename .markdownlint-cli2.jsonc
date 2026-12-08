@@ -16,5 +16,5 @@
     "MD037": false
   },
   "globs": ["**/*.{md,mdx}"],
-  "ignores": ["node_modules/**", "build/**", ".docusaurus/**", "templates/**", ".github/**"]
+  "ignores": ["**/node_modules/**", "**/.wrangler/**", "build/**", ".docusaurus/**", "templates/**", ".github/**"]
 }
