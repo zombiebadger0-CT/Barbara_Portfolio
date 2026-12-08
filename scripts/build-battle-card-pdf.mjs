@@ -17,6 +17,13 @@
  *      from the PDF.
  *   3. Lays the sections out on one US Letter page, in the site's colors, and
  *      prints it to PDF with Puppeteer (Google Chrome).
+ *
+ * Check mode (used in CI by the "PDFs are up to date" check):
+ *
+ *   node scripts/build-battle-card-pdf.mjs --check
+ *
+ * Measures the battle card without saving a PDF, and fails if it's longer
+ * than one page.
  */
 import {readFileSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
@@ -27,6 +34,7 @@ const SOURCE = 'docs/sales-enablement/battle-card.md';
 const OUTPUT = 'static/files/barbara-morach-battle-card.pdf';
 const SITE = 'https://barbaramorach.me';
 const PAGE_URL = `${SITE}/portfolio/sales-enablement/battle-card`;
+const CHECK_ONLY = process.argv.includes('--check');
 
 // Sections that need the full page width because their tables have three columns
 // or long text. All other sections share a row with a neighbor.
@@ -161,7 +169,11 @@ ${sections}
 
 const html = buildHtml(markdownToSections(readFileSync(SOURCE, 'utf8')));
 
-const browser = await puppeteer.launch();
+// GitHub's Linux runners need Chrome's sandbox turned off (as in .pa11yci.json).
+// GitHub Actions sets CI=true.
+const browser = await puppeteer.launch({
+  args: process.env.CI ? ['--no-sandbox'] : [],
+});
 try {
   const page = await browser.newPage();
   await page.setContent(html, {waitUntil: 'load'});
@@ -173,17 +185,27 @@ try {
   const contentHeight = await page.evaluate(() => document.body.scrollHeight);
   const pageCount = Math.ceil(contentHeight / (10.2 * 96));
 
-  const pdf = await page.pdf({
-    format: 'Letter',
-    printBackground: true,
-    preferCSSPageSize: true,
-    tagged: true, // adds structure so screen readers can read the PDF
-  });
-  writeFileSync(OUTPUT, pdf);
+  if (CHECK_ONLY) {
+    if (pageCount > 1) {
+      console.error(`❌ The battle card is ${pageCount} pages. It must fit on one page.`);
+      console.error(`   Shorten the content in ${SOURCE}, then run "npm run pdf:battle-card".`);
+      process.exitCode = 1;
+    } else {
+      console.log('✅ The battle card fits on one page.');
+    }
+  } else {
+    const pdf = await page.pdf({
+      format: 'Letter',
+      printBackground: true,
+      preferCSSPageSize: true,
+      tagged: true, // adds structure so screen readers can read the PDF
+    });
+    writeFileSync(OUTPUT, pdf);
 
-  console.log(`Created ${OUTPUT} (${pageCount} page${pageCount === 1 ? '' : 's'}).`);
-  if (pageCount > 1) {
-    console.warn('Warning: the battle card is longer than one page. Shorten the content in', SOURCE);
+    console.log(`Created ${OUTPUT} (${pageCount} page${pageCount === 1 ? '' : 's'}).`);
+    if (pageCount > 1) {
+      console.warn('Warning: the battle card is longer than one page. Shorten the content in', SOURCE);
+    }
   }
 } finally {
   await browser.close();

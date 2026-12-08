@@ -97,7 +97,7 @@ Three places check the format:
 ## Pull request requirements
 
 Branch protection on `main` blocks merging until every check passes. That
-includes two checks on the pull request itself
+includes three checks on the pull request itself
 (`.github/workflows/pr-checks.yml`):
 
 - **PR title follows Conventional Commits** (see the previous section).
@@ -105,10 +105,21 @@ includes two checks on the pull request itself
   description must list how to confirm the change works, even if it's only
   "run `npm start` and open the changed page." The template's instructions,
   which are HTML comments, don't count.
+- **PDFs are up to date:** if a pull request changes a page that has a
+  downloadable PDF, it must update the PDF too (`scripts/check-pdfs.mjs`):
+  - CV (`cv/cv.md`): export the CV from Pages to Word, then from Word to PDF,
+    and save it as `static/files/barbara-morach-cv.pdf`.
+  - Battle card (`docs/sales-enablement/battle-card.md`): run
+    `npm run pdf:battle-card`. The check also fails if the battle card no
+    longer fits on one page.
+
+  If a change only affects the web page, add the `pdf-not-needed` label to the
+  pull request to skip the check. To run it locally, on your branch:
+  `node scripts/check-pdfs.mjs`.
 
 When the Docs checks workflow opens a pull request for you, the pull request
 checks don't start until you edit the description. Fill in **How to test** and
-save, and both checks run.
+save, and the checks run.
 
 The rules are in `commitlint.config.mjs`.
 
