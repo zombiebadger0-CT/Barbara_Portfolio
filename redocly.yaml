@@ -1,0 +1,23 @@
+# Redocly CLI settings: the OpenAPI linter.
+#
+# `npm run lint:api` checks api/openapi.yaml against these rules. The OpenAPI
+# lint check in CI (.github/workflows/ci.yml) runs the same command.
+#
+# Rules: https://redocly.com/docs/cli/rules/built-in-rules
+
+apis:
+  cat-shelter:
+    root: api/openapi.yaml
+
+# recommended-strict is Redocly's recommended rule set, with every warning
+# turned into an error, so the check fails on any problem.
+extends:
+  - recommended-strict
+
+rules:
+  # This rule wants a license URL or SPDX identifier. The API is "All rights
+  # reserved", which isn't an open source license, so it has neither.
+  info-license-strict: off
+
+# Don't send anonymous usage data to Redocly.
+telemetry: off

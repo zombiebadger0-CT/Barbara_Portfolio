@@ -1,8 +1,9 @@
 # Docs checks
 #
 # Runs on every push to a branch other than main:
-#   1. Runs seven quality checks in parallel (build + broken links, Markdown lint,
-#      prose style, spelling, old URL check, accessibility, commit messages).
+#   1. Runs nine quality checks in parallel (build + broken links, Markdown lint,
+#      prose style, spelling, old URL check, accessibility, commit messages,
+#      OpenAPI lint, API docs test).
 #   2. Opens a pull request into main if the branch doesn't have one yet.
 #   3. Posts a comment on the pull request saying whether it's ready to merge,
 #      and @mentions the person who pushed, so GitHub sends them a notification.
@@ -115,6 +116,62 @@ jobs:
       # (see .puppeteerrc.cjs). Settings are in .pa11yci.json.
       - run: npm run test:a11y
 
+  openapi-lint:
+    name: OpenAPI lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      # Checks api/openapi.yaml with Redocly CLI. Rules are in redocly.yaml,
+      # and exceptions for single locations in .redocly.lint-ignore.yaml.
+      - run: npm run lint:api
+
+  api-docs-test:
+    name: API docs test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            api/package-lock.json
+      # The site's packages include the test's schema checker (ajv) and YAML
+      # reader. The API's packages include Wrangler, which runs the API.
+      - run: npm ci
+      - run: npm ci
+        working-directory: api
+      # Runs the API code from this branch on the runner, so a pull request
+      # that changes the API and the docs together is tested before the API
+      # is deployed. After a merge, the Deploy API workflow runs the same test
+      # against the live API.
+      - name: Start the API
+        working-directory: api
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          npx wrangler dev --port 8787 > "$RUNNER_TEMP/wrangler.log" 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -s -o /dev/null http://localhost:8787/cats; then exit 0; fi
+            sleep 2
+          done
+          echo "The API didn't start. Wrangler output:"
+          cat "$RUNNER_TEMP/wrangler.log"
+          exit 1
+      # Runs every curl example in docs/api-docs/cat-shelter-api and checks
+      # that the API's response matches the response shown in the docs and
+      # the response schema in api/openapi.yaml.
+      - name: Test the docs examples
+        env:
+          API_BASE_URL: http://localhost:8787
+        run: node scripts/test-api-docs.mjs
+
   vale:
     name: Prose style (Vale)
     runs-on: ubuntu-latest
@@ -132,7 +189,7 @@ jobs:
 
   pr-status:
     name: Open PR and report status
-    needs: [build, markdownlint, spelling, vale, old-urls, accessibility, commits]
+    needs: [build, markdownlint, spelling, vale, old-urls, accessibility, commits, openapi-lint, api-docs-test]
     # Run even when a check fails (so the comment can report it), but not when cancelled.
     # Skip for Dependabot: it opens its own pull requests, and its read-only
     # token can't post comments.
@@ -153,6 +210,8 @@ jobs:
       OLD_URLS: ${{ needs.old-urls.result }}
       ACCESSIBILITY: ${{ needs.accessibility.result }}
       COMMITS: ${{ needs.commits.result }}
+      OPENAPI_LINT: ${{ needs.openapi-lint.result }}
+      API_DOCS_TEST: ${{ needs.api-docs-test.result }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -184,7 +243,7 @@ jobs:
         run: |
           icon() { case "$1" in success) echo "✅ Passed";; failure) echo "❌ Failed";; *) echo "⚪ $1";; esac; }
           SHA=$(git rev-parse --short HEAD)
-          if [ "$BUILD$MARKDOWNLINT$SPELLING$VALE$OLD_URLS$ACCESSIBILITY$COMMITS" = "successsuccesssuccesssuccesssuccesssuccesssuccess" ]; then
+          if [ "$BUILD$MARKDOWNLINT$SPELLING$VALE$OLD_URLS$ACCESSIBILITY$COMMITS$OPENAPI_LINT$API_DOCS_TEST" = "successsuccesssuccesssuccesssuccesssuccesssuccesssuccesssuccess" ]; then
             HEADLINE="✅ **All docs checks passed.** Before merging, fill in **How to test** in the description. The pull request checks need it."
           else
             HEADLINE="❌ **Some checks failed. Fix them before merging.** [See the details]($RUN_URL)."
@@ -203,11 +262,13 @@ jobs:
           | Old URL check | $(icon "$OLD_URLS") |
           | Accessibility | $(icon "$ACCESSIBILITY") |
           | Commit messages | $(icon "$COMMITS") |
+          | OpenAPI lint | $(icon "$OPENAPI_LINT") |
+          | API docs test | $(icon "$API_DOCS_TEST") |
 
           [View the full run]($RUN_URL)
           EOF
           gh pr comment "$PR" --body-file comment.md
 
       - name: Fail if any check failed
-        if: needs.build.result != 'success' || needs.markdownlint.result != 'success' || needs.spelling.result != 'success' || needs.vale.result != 'success' || needs['old-urls'].result != 'success' || needs.accessibility.result != 'success' || needs.commits.result != 'success'
+        if: needs.build.result != 'success' || needs.markdownlint.result != 'success' || needs.spelling.result != 'success' || needs.vale.result != 'success' || needs['old-urls'].result != 'success' || needs.accessibility.result != 'success' || needs.commits.result != 'success' || needs['openapi-lint'].result != 'success' || needs['api-docs-test'].result != 'success'
         run: exit 1

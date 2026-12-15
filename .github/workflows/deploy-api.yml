@@ -42,7 +42,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: api/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            api/package-lock.json
       # Installs the exact Wrangler version from api/package-lock.json.
       - run: npm ci
         working-directory: api
@@ -68,3 +70,11 @@ jobs:
           done
           echo "The live API didn't answer with 200 OK after 10 attempts."
           exit 1
+      # Runs every curl example in docs/api-docs/cat-shelter-api against the
+      # live API, and fails if a response doesn't match the docs or the
+      # response schema in api/openapi.yaml. The test needs the site's
+      # packages (the schema checker and YAML reader).
+      - name: Install the test's packages
+        run: npm ci
+      - name: Test the docs examples against the live API
+        run: node scripts/test-api-docs.mjs
