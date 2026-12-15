@@ -61,8 +61,8 @@
   --ifm-navbar-link-color: #d5dbe3;
   --ifm-navbar-link-hover-color: var(--site-acid);
   --ifm-navbar-link-active-color: var(--site-acid);
-  /* Search box: dark slate with light text, so the text and the "ctrl K"
-     shortcut hint meet the WCAG AA contrast ratio. */
+  /* Search box: dark slate with light text, so the text meets the WCAG AA
+     contrast ratio. */
   --ifm-navbar-search-input-background-color: #1f2630;
   --ifm-navbar-search-input-color: #f5f7fa;
   --ifm-navbar-search-input-placeholder-color: #d5dbe3;
@@ -80,6 +80,14 @@
 .navbar [class*='searchClearButton']:hover,
 .navbar [class*='searchClearButton']:focus-visible {
   color: var(--site-acid);
+}
+
+/* Hide the "⌘ K" / "ctrl K" shortcut hint in the empty search box. It looks
+   like a button but isn't clickable. The shortcut itself still works. The
+   plugin's searchBarShortcutHint option would hide the clear button too, so
+   hide the hint here instead. */
+.navbar [class*='searchHintContainer'] {
+  display: none;
 }
 
 .footer--dark {
