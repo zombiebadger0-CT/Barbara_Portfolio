@@ -133,6 +133,27 @@ npm run test:a11y
 It tests every page in the sitemap against WCAG 2.1 AA. Settings are in
 `.pa11yci.json`.
 
+## Dependency updates
+
+[Dependabot](https://docs.github.com/code-security/dependabot) checks every
+Monday for new versions of the site's packages, the cat shelter API's packages,
+and the GitHub Actions in the workflows (`.github/dependabot.yml`). It opens a
+pull request for each update, and the docs checks run on it. Dependabot's pull
+requests skip two rules: the **How to test** section, because the checks are
+the test, and the commit message check on its own commits, because they quote
+long release notes. Their titles are still checked.
+
+The `overrides` section of `package.json` forces fixed versions of packages
+that other packages depend on, where the package that depends on them hasn't
+updated yet. It clears the critical `npm audit` warnings from Docusaurus.
+When Docusaurus releases a version with the fixes, remove the overrides it no
+longer needs.
+
+Don't run `npm audit fix --force`. It installs older versions of Docusaurus
+and the OpenAPI plugin, and breaks the site. The OpenAPI plugin and theme are
+pinned to an exact version: after updating them, check the API reference pages
+and run the accessibility check.
+
 ## Clean up merged branches
 
 GitHub deletes a branch after its pull request is merged, but your local copy

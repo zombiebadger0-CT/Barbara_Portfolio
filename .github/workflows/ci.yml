@@ -134,7 +134,9 @@ jobs:
     name: Open PR and report status
     needs: [build, markdownlint, spelling, vale, old-urls, accessibility, commits]
     # Run even when a check fails (so the comment can report it), but not when cancelled.
-    if: ${{ !cancelled() }}
+    # Skip for Dependabot: it opens its own pull requests, and its read-only
+    # token can't post comments.
+    if: ${{ !cancelled() && github.actor != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

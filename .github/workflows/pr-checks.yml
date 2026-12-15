@@ -56,6 +56,8 @@ jobs:
       - name: Check the How to test section
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
+          # Dependabot's pull requests skip this check (see the script).
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: node scripts/check-pr-body.mjs
 
   pdfs:
