@@ -7,6 +7,14 @@
 // The workflow passes the description in the PR_BODY environment variable.
 // To test locally: PR_BODY="$(cat some-file.md)" node scripts/check-pr-body.mjs
 
+// Dependabot writes its own descriptions (release notes and a changelog), with
+// no "How to test" section. For its version updates, the docs checks are the
+// test: the build, link check, and accessibility check run on every update.
+if (process.env.PR_AUTHOR === 'dependabot[bot]') {
+  console.log('✅ Dependency update from Dependabot. The docs checks are the test.');
+  process.exit(0);
+}
+
 const body = (process.env.PR_BODY ?? '').replace(/\r\n/g, '\n');
 
 // Find the "How to test" heading (any level, any letter case), then take

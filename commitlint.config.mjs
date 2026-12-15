@@ -23,6 +23,11 @@
 
 export default {
   extends: ['@commitlint/config-conventional'],
+  // Skip commits made by Dependabot (see .github/dependabot.yml). Their bodies
+  // quote release notes with lines longer than the 100-character limit. Their
+  // pull request titles are still checked, and the title becomes the commit
+  // on main when the pull request is squash merged.
+  ignores: [(message) => message.includes('Signed-off-by: dependabot[bot]')],
   rules: {
     // Limit types to the list above (drops "perf" and "test", which this
     // site doesn't use).

@@ -1,0 +1,69 @@
+# Dependabot: automatic dependency updates
+#
+# Once a week, Dependabot checks for new versions of the site's npm packages,
+# the cat shelter API's npm packages, and the GitHub Actions the workflows use.
+# It opens a pull request for each update (or group of updates), and the usual
+# docs checks run on it. Security fixes are opened as soon as they're found,
+# not on the weekly schedule.
+#
+# Pull request titles follow Conventional Commits (rules in the README):
+#   build(deps): bump ...      site and API packages
+#   build(deps-dev): bump ...  development-only packages
+#   ci(deps): bump ...         GitHub Actions
+#
+# Reference: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+
+version: 2
+updates:
+  # Site packages (package.json in the project folder).
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: build
+      prefix-development: build
+      include: scope
+    groups:
+      # Docusaurus packages must all be on the same version, so update them together.
+      docusaurus:
+        patterns:
+          - "@docusaurus/*"
+      # The OpenAPI plugin and theme must match. Before merging an update,
+      # check the API reference pages and the accessibility check.
+      openapi-docs:
+        patterns:
+          - "docusaurus-plugin-openapi-docs"
+          - "docusaurus-theme-openapi-docs"
+      # Small updates to everything else, in one pull request.
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  # Cat shelter API packages (api/package.json).
+  - package-ecosystem: npm
+    directory: /api
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: build
+      prefix-development: build
+      include: scope
+
+  # Actions used in .github/workflows.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      github-actions:
+        patterns:
+          - "*"
