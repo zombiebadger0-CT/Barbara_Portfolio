@@ -119,8 +119,31 @@ const config = {
     ],
   ],
 
-  // Styles and components for the API reference pages.
-  themes: ['docusaurus-theme-openapi-docs'],
+  themes: [
+    // Styles and components for the API reference pages.
+    'docusaurus-theme-openapi-docs',
+    [
+      // Site search. The search index is built with the site (`npm run build`),
+      // so search works on GitHub Pages without an outside service. It doesn't
+      // work with `npm start`; use `npm run build` and then `npm run serve`.
+      '@easyops-cn/docusaurus-search-local',
+      /** @type {import('@easyops-cn/docusaurus-search-local').PluginOptions} */
+      ({
+        // Search every docs section (Portfolio and CV), the blog, and pages
+        // such as About. Each route base path pairs with the folder in docsDir.
+        docsRouteBasePath: ['portfolio', 'cv'],
+        docsDir: ['docs', 'cv'],
+        indexBlog: true,
+        indexPages: true,
+        // Give the index file a new name on each build, so visitors never
+        // get an old, cached index.
+        hashed: true,
+        // Highlight the search words on the page a visitor opens from the results.
+        highlightSearchTermsOnTargetPage: true,
+        searchResultLimits: 8,
+      }),
+    ],
+  ],
 
   plugins: [
     [
