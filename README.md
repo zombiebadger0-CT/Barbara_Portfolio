@@ -48,7 +48,7 @@ Every push to a branch runs automated checks in GitHub Actions
 when it's ready to merge. Merging into `main` deploys the site to GitHub Pages
 (`.github/workflows/deploy.yml`).
 
-To run the Markdown and spelling checks locally:
+To run the Markdown, spelling, old URL, and OpenAPI checks locally:
 
 ```bash
 npm run lint
@@ -132,6 +132,47 @@ npm run test:a11y
 
 It tests every page in the sitemap against WCAG 2.1 AA. Settings are in
 `.pa11yci.json`.
+
+## API docs checks
+
+Two checks keep the cat shelter API docs accurate:
+
+- **OpenAPI lint** checks `api/openapi.yaml` with
+  [Redocly CLI](https://redocly.com/docs/cli/), using its recommended rules
+  with every warning treated as an error. The rules are in `redocly.yaml`.
+  Exceptions for one location in the file go in `.redocly.lint-ignore.yaml`,
+  with a comment that says why. To run it locally: `npm run lint:api`.
+- **API docs test** (`scripts/test-api-docs.mjs`) runs every `curl` example
+  in `docs/api-docs/cat-shelter-api` and checks that the API's response
+  matches the response shown in the docs: the status code, any headers shown,
+  and every JSON field shown. A list in the docs can be shorter than the real
+  list, so a shortened example still passes.
+
+  It also checks every real response against `api/openapi.yaml`, which is
+  called contract testing. The status code must be one that the OpenAPI file
+  lists for the operation, and the whole JSON body must match the response
+  schema, so every required field must be present with the right type. This
+  catches problems the docs examples don't show, such as a cat with no name
+  in the full list of cats.
+
+  In CI, the test runs against the API code on the branch, started on the
+  runner with `wrangler dev`, so changes to the API and the docs are tested
+  together. After a merge, the Deploy API workflow runs it again against the
+  live API.
+
+To test the docs against the live API:
+
+```bash
+npm run test:api-docs
+```
+
+To test them against the API code on your computer, start the API in one
+terminal (`cd api`, then `npm run dev`), and in another terminal, from the
+project folder, run:
+
+```bash
+API_BASE_URL=http://localhost:8787 npm run test:api-docs
+```
 
 ## Dependency updates
 

@@ -31,6 +31,9 @@ servers:
   - url: https://api.barbaramorach.me
     description: Live sandbox
 
+# The API doesn't need authentication. An empty list says so explicitly.
+security: []
+
 tags:
   - name: Cats
     description: List, get, add, and remove shelter cats.

@@ -1,0 +1,6 @@
+# Exceptions to the OpenAPI lint rules in redocly.yaml, one per location.
+# Redocly CLI reads this file automatically.
+api/openapi.yaml:
+  # GET /cats takes no parameters or body, so it has no 4xx response to describe.
+  operation-4xx-response:
+    - '#/paths/~1cats/get/responses'
