@@ -7,9 +7,11 @@
 # not on the weekly schedule.
 #
 # Pull request titles follow Conventional Commits (rules in the README):
-#   build(deps): bump ...      site and API packages
-#   build(deps-dev): bump ...  development-only packages
-#   ci(deps): bump ...         GitHub Actions
+#   build(deps): Bump ...      site and API packages
+#   build(deps-dev): Bump ...  development-only packages
+#   ci(deps): Bump ...         GitHub Actions
+# Dependabot always capitalizes "Bump", so commitlint.config.mjs makes an
+# exception for these titles.
 #
 # Reference: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 

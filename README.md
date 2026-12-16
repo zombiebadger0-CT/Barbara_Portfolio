@@ -180,9 +180,11 @@ API_BASE_URL=http://localhost:8787 npm run test:api-docs
 Monday for new versions of the site's packages, the cat shelter API's packages,
 and the GitHub Actions in the workflows (`.github/dependabot.yml`). It opens a
 pull request for each update, and the docs checks run on it. Dependabot's pull
-requests skip two rules: the **How to test** section, because the checks are
-the test, and the commit message check on its own commits, because they quote
-long release notes. Their titles are still checked.
+requests skip three rules: the **How to test** section, because the checks are
+the test; the commit message check on its own commits, because they quote
+long release notes; and the lowercase rule for titles, because Dependabot
+always starts them with "Bump", as in `build(deps): Bump cspell from 10.5.1
+to 10.7.0`. The exception matches only that title format.
 
 The `overrides` section of `package.json` forces fixed versions of packages
 that other packages depend on, where the package that depends on them hasn't

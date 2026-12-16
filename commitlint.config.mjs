@@ -27,7 +27,16 @@ export default {
   // quote release notes with lines longer than the 100-character limit. Their
   // pull request titles are still checked, and the title becomes the commit
   // on main when the pull request is squash merged.
-  ignores: [(message) => message.includes('Signed-off-by: dependabot[bot]')],
+  //
+  // Also skip Dependabot's pull request titles, such as
+  // "build(deps): Bump cspell from 10.5.1 to 10.7.0". Dependabot always
+  // capitalizes "Bump", which the lowercase description rule rejects, and it
+  // has no setting to change that. The pattern matches only the exact titles
+  // that .github/dependabot.yml produces, so every other title is still checked.
+  ignores: [
+    (message) => message.includes('Signed-off-by: dependabot[bot]'),
+    (message) => /^(build|ci)\(deps(-dev)?\): Bump /.test(message),
+  ],
   rules: {
     // Limit types to the list above (drops "perf" and "test", which this
     // site doesn't use).
