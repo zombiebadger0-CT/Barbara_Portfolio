@@ -1,0 +1,95 @@
+/* Help center search box and suggested searches. Colors come from the
+   site palette in src/css/custom.css. */
+
+.form {
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--site-border);
+  border-top: 3px solid var(--site-acid);
+  border-radius: var(--ifm-global-radius);
+  background: var(--site-surface);
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--site-charcoal);
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--site-cool-gray);
+  border-radius: 6px;
+  background: var(--site-surface);
+  color: var(--site-slate);
+  font-size: 1rem;
+}
+
+.input::placeholder {
+  color: var(--site-cool-gray-text);
+  opacity: 1;
+}
+
+.input:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--site-slate);
+  outline-offset: 2px;
+}
+
+.button {
+  padding: 0.6rem 1.25rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--site-charcoal);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--site-slate);
+}
+
+/* Suggested searches: a wrapping row of pill-shaped links */
+.prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prompts li {
+  margin: 0;
+}
+
+/* :global(.markdown) a raises specificity above the site's content-link
+   style, so the pills don't get underlines. */
+:global(.markdown) a.prompt {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--site-slate);
+  border-radius: 999px;
+  background: var(--site-surface);
+  color: var(--site-slate);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+:global(.markdown) a.prompt:hover,
+:global(.markdown) a.prompt:focus-visible {
+  background: var(--site-acid);
+  border-color: var(--site-charcoal);
+  color: var(--site-charcoal);
+}

@@ -1,0 +1,32 @@
+---
+title: Help center
+description: Search Barbara Morach's portfolio, CV, and blog, or try a suggested search for a documentation tool or skill.
+sidebar_position: 1
+slug: /
+pagination_next: null
+---
+
+import HelpSearch, {SearchPrompts} from '@site/src/components/HelpSearch';
+
+# Help center
+
+Find what you need on this site. Search the portfolio, CV, and blog, or pick one of the suggested searches.
+
+<HelpSearch />
+
+## Try searching for
+
+Each search below shows the pages where Barbara uses that tool or skill.
+
+<SearchPrompts
+  terms={[
+    'Vale',
+    'GitHub Actions',
+    'Docusaurus',
+    'OpenAPI',
+    'Claude Code',
+    'markdownlint',
+    'Puppeteer',
+    '21 CFR',
+  ]}
+/>
