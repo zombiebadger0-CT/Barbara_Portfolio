@@ -22,6 +22,7 @@
     "lint": "npm run lint:md && npm run lint:spelling && npm run lint:urls && npm run lint:api",
     "test:a11y": "node scripts/check-accessibility.mjs",
     "test:api-docs": "node scripts/test-api-docs.mjs",
+    "test:analytics": "node scripts/check-analytics.mjs",
     "clean:branches": "node scripts/clean-branches.mjs",
     "prepare": "husky",
     "lint:commits": "commitlint --from origin/main --to HEAD --verbose",

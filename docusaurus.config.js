@@ -59,6 +59,24 @@ function organizeApiReference(items) {
   });
 }
 
+// Cloudflare Web Analytics counts page views on the live site. The domain's
+// DNS isn't proxied through Cloudflare, so Cloudflare can't add its script on
+// its own; this adds it to every page. The token isn't a secret: it's in every
+// page's HTML. The script is added only when ENABLE_ANALYTICS is 'true', which
+// the deploy workflow sets. Local builds and the accessibility check leave it
+// out, so they don't count as visits. scripts/check-analytics.mjs checks it.
+const CLOUDFLARE_ANALYTICS_TOKEN = '597cb6fb9d6e4d4cba01cf54d1288238';
+const analyticsScripts =
+  process.env.ENABLE_ANALYTICS === 'true'
+    ? [
+        {
+          src: 'https://static.cloudflareinsights.com/beacon.min.js',
+          type: 'module',
+          'data-cf-beacon': JSON.stringify({token: CLOUDFLARE_ANALYTICS_TOKEN}),
+        },
+      ]
+    : [];
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Barbara Morach Portfolio',
@@ -78,6 +96,8 @@ const config = {
   projectName: 'Barbara_Portfolio',
 
   onBrokenLinks: 'throw',
+
+  scripts: analyticsScripts,
 
   i18n: {
     defaultLocale: 'en',
@@ -255,6 +275,7 @@ const config = {
               {label: 'Portfolio', to: '/portfolio'},
               {label: 'Blog', to: '/blog'},
               {label: 'Help', to: '/help'},
+              {label: 'Privacy', to: '/privacy'},
             ],
           },
           {

@@ -57,6 +57,31 @@ npm run lint
 If a real word is flagged as misspelled, add it to the `words` list in
 `cspell.json`.
 
+## Analytics
+
+The live site counts visits with
+[Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/). View the
+numbers in the Cloudflare dashboard, under **Analytics & Logs > Web Analytics**.
+The [Privacy page](https://barbaramorach.me/privacy) tells visitors what's
+counted.
+
+The script that counts visits is added in `docusaurus.config.js`, only when the
+build runs with `ENABLE_ANALYTICS=true`. The deploy workflow sets it, so only
+the live site counts visits. Local builds, `npm start`, and the accessibility
+check leave the script out, so they don't add visits.
+
+The Build and link check, and the deploy workflow, run
+`scripts/check-analytics.mjs`, which fails if any page is missing the script.
+To run it locally:
+
+```bash
+ENABLE_ANALYTICS=true npm run build
+npm run test:analytics
+```
+
+Then run `npm run build` again before `npm run serve`, so your own local visits
+aren't counted.
+
 ## Commit messages
 
 Commit messages and pull request titles follow
