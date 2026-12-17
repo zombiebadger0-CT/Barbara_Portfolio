@@ -357,3 +357,19 @@ html .openapi-list-item {
   content: 'DELETE';
   background-color: #c4161c;
 }
+
+/* Section landing page (first sidebar item). Bold, slightly larger, and a
+   divider below it, so it reads as the section's header without adding a
+   level of indentation. Set with sidebar_class_name: sidebar-landing in the
+   page's frontmatter. */
+.menu__list-item.sidebar-landing {
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ifm-toc-border-color);
+}
+
+.menu__list-item.sidebar-landing > .menu__link {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ifm-heading-color);
+}

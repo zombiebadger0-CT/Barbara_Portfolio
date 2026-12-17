@@ -1,6 +1,7 @@
 ---
 title: Portfolio
 sidebar_position: 1
+sidebar_class_name: sidebar-landing
 slug: /
 pagination_next: null
 ---
