@@ -117,6 +117,31 @@
   text-decoration: none;
 }
 
+/* Small link to the docs-as-code page, under the banner buttons */
+.pipelineNote {
+  margin: 1.75rem 0 0;
+  font-size: 1.1rem;
+  opacity: 0.92;
+}
+
+/* Underlined so the link doesn't rely on color alone (WCAG 1.4.1) */
+.pipelineLink {
+  color: var(--site-acid);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.pipelineLink:hover {
+  color: #ffffff;
+}
+
+.pipelineLink:focus-visible {
+  outline: 2px solid var(--site-acid);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 /* Section cards */
 .sections {
   padding: 4rem 0 5rem;
@@ -145,10 +170,6 @@
   text-decoration: none;
   box-shadow: 0 8px 24px rgba(36, 52, 71, 0.15);
   transform: translateY(-2px);
-}
-
-.featuredCard {
-  margin-bottom: 1.25rem;
 }
 
 .cardTitle {
