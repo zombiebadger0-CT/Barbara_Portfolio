@@ -129,12 +129,16 @@ const config = {
       '@easyops-cn/docusaurus-search-local',
       /** @type {import('@easyops-cn/docusaurus-search-local').PluginOptions} */
       ({
-        // Search every docs section (Portfolio and CV), the blog, and pages
-        // such as About. Each route base path pairs with the folder in docsDir.
-        docsRouteBasePath: ['portfolio', 'cv'],
-        docsDir: ['docs', 'cv'],
+        // Search every docs section (Portfolio, CV, and Help), the blog, and
+        // pages such as About. Each route base path pairs with the folder in docsDir.
+        docsRouteBasePath: ['portfolio', 'cv', 'help'],
+        docsDir: ['docs', 'cv', 'help'],
         indexBlog: true,
         indexPages: true,
+        // Leave the Help center landing page (/help) out of search results.
+        // It lists every suggested search term, so it would otherwise come
+        // first in the results for each one. Help articles are still searched.
+        ignoreFiles: ['help'],
         // Give the index file a new name on each build, so visitors never
         // get an old, cached index.
         hashed: true,
@@ -172,6 +176,17 @@ const config = {
         path: 'cv',
         routeBasePath: 'cv',
         sidebarPath: './sidebarsCV.js',
+      },
+    ],
+    [
+      // The Help center is a third docs section at /help, with its own
+      // sidebar. Its landing page has a search box and suggested searches.
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'help',
+        path: 'help',
+        routeBasePath: 'help',
+        sidebarPath: './sidebarsHelp.js',
       },
     ],
   ],
@@ -213,6 +228,13 @@ const config = {
           },
           {to: '/blog', label: 'Blog', position: 'right'},
           {
+            type: 'docSidebar',
+            docsPluginId: 'help',
+            sidebarId: 'helpSidebar',
+            label: 'Help',
+            position: 'right',
+          },
+          {
             href: 'https://github.com/zombiebadger0-CT/Barbara_Portfolio',
             label: 'GitHub Repo',
             position: 'right',
@@ -232,6 +254,7 @@ const config = {
               {label: 'CV', to: '/cv'},
               {label: 'Portfolio', to: '/portfolio'},
               {label: 'Blog', to: '/blog'},
+              {label: 'Help', to: '/help'},
             ],
           },
           {
