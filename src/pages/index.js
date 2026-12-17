@@ -51,6 +51,14 @@ function Banner() {
               Read my CV
             </Link>
           </div>
+          <p className={styles.pipelineNote}>
+            This site is built docs-as-code.{' '}
+            <Link
+              className={styles.pipelineLink}
+              to="/portfolio/docs-as-code-pipeline">
+              See how I made it <span aria-hidden="true">→</span>
+            </Link>
+          </p>
         </div>
         <img
           className={styles.headshot}
@@ -64,34 +72,10 @@ function Banner() {
   );
 }
 
-// Featured tile shown above the section cards.
-const featured = {
-  title: 'How I made this page (docs-as-code)',
-  to: '/portfolio/docs-as-code-pipeline',
-  text: 'How I built this website, the tools I used, and the workflows I created.',
-  linkText: 'See the docs-as-code pipeline',
-};
-
-function FeaturedCard() {
-  const {title, to, text, linkText} = featured;
-  return (
-    <Link to={to} className={`${styles.card} ${styles.featuredCard}`}>
-      <Heading as="h2" className={styles.cardTitle}>
-        {title}
-      </Heading>
-      <p className={styles.cardText}>{text}</p>
-      <span className={styles.cardLink}>
-        {linkText} <span aria-hidden="true">→</span>
-      </span>
-    </Link>
-  );
-}
-
 function SectionCards() {
   return (
     <section className={styles.sections}>
       <div className="container">
-        <FeaturedCard />
         <div className={styles.grid}>
           {sections.map(({title, to, text}) => (
             <Link key={title} to={to} className={styles.card}>
