@@ -2,6 +2,7 @@
 title: CV and recommendations
 description: Experience, skills, tools, and education of Barbara Morach, plus selected LinkedIn recommendations from past coworkers.
 sidebar_position: 1
+sidebar_class_name: sidebar-landing
 slug: /
 pagination_next: null
 ---
