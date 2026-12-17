@@ -1,7 +1,7 @@
 # Docs checks
 #
 # Runs on every push to a branch other than main:
-#   1. Runs nine quality checks in parallel (build + broken links, Markdown lint,
+#   1. Runs nine quality checks in parallel (build + broken links + analytics, Markdown lint,
 #      prose style, spelling, old URL check, accessibility, commit messages,
 #      OpenAPI lint, API docs test).
 #   2. Opens a pull request into main if the branch doesn't have one yet.
@@ -45,7 +45,14 @@ jobs:
           cache: npm
       - run: npm ci
       # The build fails on broken internal links (onBrokenLinks: 'throw' in docusaurus.config.js).
+      # ENABLE_ANALYTICS=true builds the site the same way the deploy workflow
+      # does, with the Cloudflare Web Analytics script on every page.
       - run: npm run build
+        env:
+          ENABLE_ANALYTICS: 'true'
+      # Fails if any built page is missing the analytics script, so visits
+      # can't quietly stop being counted.
+      - run: npm run test:analytics
 
   markdownlint:
     name: Markdown lint

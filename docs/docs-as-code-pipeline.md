@@ -24,7 +24,7 @@ All of the configuration is public in the [GitHub repository](https://github.com
 
 | Check | Tool | What it catches |
 | --- | --- | --- |
-| Build and link check | [Docusaurus](https://docusaurus.io/) | Pages that fail to build, and broken internal links |
+| Build and link check | [Docusaurus](https://docusaurus.io/), and a [custom Node.js script](https://github.com/zombiebadger0-CT/Barbara_Portfolio/blob/main/scripts/check-analytics.mjs) for analytics | Pages that fail to build, broken internal links, and pages missing the [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) script that counts visits. The deploy workflow runs the analytics check too, so the site can't go live without it. |
 | Markdown lint | [markdownlint](https://github.com/DavidAnson/markdownlint) | Inconsistent Markdown formatting, such as heading levels and list spacing |
 | Spell check | [CSpell](https://cspell.org/) | Typos, with a project dictionary for product names and proper nouns |
 | Prose style | [Vale](https://vale.sh/) | Departures from the [Google developer documentation style guide](https://developers.google.com/style) |

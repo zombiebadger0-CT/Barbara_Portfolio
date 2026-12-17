@@ -32,7 +32,13 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # ENABLE_ANALYTICS=true adds the Cloudflare Web Analytics script to every
+      # page (see docusaurus.config.js). The check stops the deploy if any page
+      # is missing it.
       - run: npm run build
+        env:
+          ENABLE_ANALYTICS: 'true'
+      - run: npm run test:analytics
       - uses: actions/upload-pages-artifact@v5
         with:
           path: build
