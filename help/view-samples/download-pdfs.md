@@ -1,7 +1,8 @@
 ---
+slug: /download-pdfs
 title: How do I download the CV or battle card as a PDF?
 sidebar_label: Download a PDF
-sidebar_position: 6
+sidebar_position: 4
 description: Download my CV or the one-page portfolio battle card as a PDF from the button at the top of each page.
 keywords:
   - PDF

@@ -1,7 +1,8 @@
 ---
+slug: /tools-and-skills
 title: What tools and skills does Barbara use?
 sidebar_label: Tools and skills
-sidebar_position: 5
+sidebar_position: 3
 description: The documentation, AI, and knowledge base tools Barbara Morach uses directly, the software tools used through Claude Code, and links to evidence on this site.
 keywords:
   - skills

@@ -1,4 +1,5 @@
 ---
+slug: /sales-enablement-examples
 title: Are there examples of sales enablement documentation?
 sidebar_label: Sales enablement examples
 sidebar_position: 3

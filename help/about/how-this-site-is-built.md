@@ -1,7 +1,8 @@
 ---
+slug: /how-this-site-is-built
 title: How is this site built and published?
 sidebar_label: How this site is built
-sidebar_position: 4
+sidebar_position: 2
 description: This site is written in Markdown, built with Docusaurus, checked automatically by GitHub Actions on every change, and published to GitHub Pages.
 keywords:
   - docs-as-code

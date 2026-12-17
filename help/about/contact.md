@@ -1,7 +1,8 @@
 ---
+slug: /contact
 title: How do I contact Barbara?
 sidebar_label: Contact me
-sidebar_position: 7
+sidebar_position: 4
 description: Contact Barbara Morach by email or on LinkedIn.
 keywords:
   - contact
@@ -16,7 +17,7 @@ keywords:
 
 # How do I contact Barbara?
 
-Send Barbara an email at [morach.barbara@gmail.com](mailto:morach.barbara@gmail.com), or connect on [LinkedIn](https://www.linkedin.com/in/barbaramorach).
+Email me at [morach.barbara@gmail.com](mailto:morach.barbara@gmail.com), or connect with me on [LinkedIn](https://www.linkedin.com/in/barbaramorach).
 
 ## Before you reach out
 

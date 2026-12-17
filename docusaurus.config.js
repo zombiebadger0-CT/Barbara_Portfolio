@@ -59,6 +59,27 @@ function organizeApiReference(items) {
   });
 }
 
+// The Help center is its own docs section (/help), so it has no page in
+// /docs. This adds an "Online help" link to the Portfolio sidebar, just
+// before Marketing collateral, so it also shows as a card on the Portfolio
+// landing page. Every other item is still generated from the /docs folder.
+const ONLINE_HELP_CARD = {
+  type: 'link',
+  label: 'Online help',
+  href: '/help',
+  description:
+    'Browse help articles about this website, or search the whole site. ' +
+    'The articles are written so that searches and AI answer tools find them.',
+};
+
+function addOnlineHelpCard(items) {
+  const index = items.findIndex(
+    (item) => item.type === 'doc' && item.id === 'marketing-collateral',
+  );
+  if (index === -1) return [...items, ONLINE_HELP_CARD];
+  return [...items.slice(0, index), ONLINE_HELP_CARD, ...items.slice(index)];
+}
+
 // Cloudflare Web Analytics counts page views on the live site. The domain's
 // DNS isn't proxied through Cloudflare, so Cloudflare can't add its script on
 // its own; this adds it to every page. The token isn't a secret: it's in every
@@ -118,7 +139,11 @@ const config = {
           // with a "Send API Request" panel. Other pages look the same as before.
           docItemComponent: '@theme/ApiItem',
           async sidebarItemsGenerator({defaultSidebarItemsGenerator, ...args}) {
-            return organizeApiReference(await defaultSidebarItemsGenerator(args));
+            const items = organizeApiReference(
+              await defaultSidebarItemsGenerator(args),
+            );
+            // Only the top level of the Portfolio sidebar gets the card.
+            return args.item.dirName === '.' ? addOnlineHelpCard(items) : items;
           },
         },
         blog: {
@@ -155,10 +180,18 @@ const config = {
         docsDir: ['docs', 'cv', 'help'],
         indexBlog: true,
         indexPages: true,
-        // Leave the Help center landing page (/help) out of search results.
-        // It lists every suggested search term, so it would otherwise come
-        // first in the results for each one. Help articles are still searched.
-        ignoreFiles: ['help'],
+        // Leave the Help center's navigation pages out of search results, so a
+        // search finds the articles that answer the question, not pages
+        // that only point to them:
+        // - help: the Help center home page. Its example article repeats
+        //   that article's keywords.
+        // - help/search: the search page. It lists every suggested search
+        //   term, so it would otherwise come first in the results for each one.
+        // - help/view-samples and help/about: the topic pages. They list
+        //   their articles' titles and summaries.
+        // Help articles are still searched. The plugin leaves its own results
+        // page (/search) out on its own.
+        ignoreFiles: ['help', 'help/search', 'help/view-samples', 'help/about'],
         // Give the index file a new name on each build, so visitors never
         // get an old, cached index.
         hashed: true,

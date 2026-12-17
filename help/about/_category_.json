@@ -1,0 +1,9 @@
+{
+  "label": "About Barbara and this site",
+  "description": "Learn how this site was built, which tools Barbara uses, and how to contact her.",
+  "position": 4,
+  "link": {
+    "type": "doc",
+    "id": "about/index"
+  }
+}

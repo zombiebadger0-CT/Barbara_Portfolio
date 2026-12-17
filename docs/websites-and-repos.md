@@ -1,7 +1,7 @@
 ---
 title: Websites and repos
 description: Websites (other than this one!) that I've built using Claude Code and ChatGPT.
-sidebar_position: 8
+sidebar_position: 9
 ---
 
 # Websites and repos

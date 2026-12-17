@@ -1,4 +1,5 @@
 ---
+slug: /test-the-api
 title: How do I view the cat shelter API test responses?
 sidebar_label: View cat shelter API responses
 sidebar_position: 2
