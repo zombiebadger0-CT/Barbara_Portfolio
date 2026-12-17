@@ -13,11 +13,15 @@ import {
  *   <SectionCards />
  *
  * Cards update automatically when pages are added, removed, or reordered.
+ *
+ * To leave other pages at the same level out, list their doc IDs:
+ *
+ *   <SectionCards exclude={['index']} />
  */
-export default function SectionCards() {
+export default function SectionCards({exclude = []}) {
   const currentId = useDoc().metadata.id;
   const items = useCurrentSidebarSiblings().filter(
-    (item) => item.docId !== currentId,
+    (item) => item.docId !== currentId && !exclude.includes(item.docId),
   );
   return <DocCardList items={items} />;
 }

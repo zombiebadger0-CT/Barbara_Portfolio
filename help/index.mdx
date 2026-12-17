@@ -1,33 +1,119 @@
 ---
 title: Help center
-description: Search Barbara Morach's portfolio, CV, and blog, or try a suggested search for a documentation tool or skill.
+description: A working sample of online help written for search. Help articles about Barbara Morach's portfolio, with question titles, answer-first writing, and keywords that help site search, search engines, and AI answer tools find them.
 sidebar_position: 1
 sidebar_class_name: sidebar-landing
 slug: /
 pagination_next: null
 ---
 
-import HelpSearch, {SearchPrompts} from '@site/src/components/HelpSearch';
-
 # Help center
 
-Find what you need on this site. Search the portfolio, CV, and blog, or pick one of the suggested searches.
+This help center answers common questions about this portfolio site. It's also a working sample of how I write online help: every article is built so that a visitor's search finds it, and so that the answer can be read, or quoted, in one sentence.
 
-<HelpSearch />
+To find something now, go to [Help center search](search.mdx).
 
-## Try searching for
+## How the help center is organized
 
-Each search below lists the pages on this site that mention that tool or skill. To see which tools I use directly and which I use through Claude Code, see [What tools and skills does Barbara use?](tools-and-skills.md)
+The help center has three levels, the same structure as a larger product help center:
 
-<SearchPrompts
-  terms={[
-    'Vale',
-    'GitHub Actions',
-    'Docusaurus',
-    'OpenAPI',
-    'Claude Code',
-    'markdownlint',
-    'Puppeteer',
-    '21 CFR',
-  ]}
-/>
+1. **The landing page:** [Help center search](search.mdx). Visitors start with a search box, then browse by topic, or try a suggested search.
+2. **Topic pages:** each topic groups related articles and gives a one-line summary of each.
+   - [How do I view documentation samples?](view-samples/index.md): viewing cat shelter API responses, finding the sales enablement samples, and downloading a PDF.
+   - [About Barbara and this site](about/index.md): how this site is built, which tools I use, and how to contact me.
+3. **Articles:** each article answers one question.
+
+With only six articles, the topic pages are an extra step that a site this small could skip. I kept them in my sample online help because in a real help center with dozens or hundreds of articles, topics are how visitors find their way when they don't know what to search for.
+
+Each article keeps a short web address, such as `/help/download-pdfs`, that doesn't include its topic. Articles can move to a different topic without breaking links to them.
+
+## How the articles are written for search
+
+Most people who open online help are in the middle of a task. They type a few words, scan the results, and leave as soon as they have the answer. Each article uses the same techniques to match that behavior.
+
+| Technique | What it looks like | Why it helps search |
+| --- | --- | --- |
+| **Question titles** | The title is the question a visitor would ask, in their words, for example "How do I download the CV or battle card as a PDF?" | Visitors search with the same words. Search engines and AI answer tools also look for a page that matches the question asked. |
+| **Answer first** | The first sentence answers the question. Details, tables, and links come after it. | Search engines often show the opening text in results. AI answer tools quote short answers that make sense on their own. A reader who stops after one sentence still has the answer. |
+| **Keywords** | The front matter lists the other words a visitor might use, such as "resume" for an article that says "CV", or "get in touch" for an article about contact details. | The site search indexes the keywords, so a search finds the article even when the words aren't in its text. |
+| **Description** | A one-sentence summary in the front matter. | It becomes the page's meta description, the summary that search engines and link previews show under the title. |
+| **One question per article** | Each article answers one question and links to related pages instead of repeating them. | A search result leads straight to the answer, instead of to a long page where the reader has to look for it. |
+| **Short menu labels** | The sidebar shows each article by a short task name, such as "Download a PDF", instead of the full question. | Readers scanning the menu find the task quickly. The full question stays in the title, where search uses it. |
+
+This approach is part of generative engine optimization (GEO): writing content that AI answer tools, such as ChatGPT search and Perplexity, can find, quote, and link back to. Most of it is the same as good help writing, because a clear, front-loaded answer works for people and tools alike.
+
+## Example: one article, from source to web page
+
+The article [How do I download the CV or battle card as a PDF?](view-samples/download-pdfs.md) shows how each technique ends up in the published page.
+
+### The source file
+
+I write each article as a Markdown file. The front matter at the top (between the `---` lines) holds the title, the description, and the keywords. The body starts with the answer.
+
+```md title="help/view-samples/download-pdfs.md (start of the file)"
+---
+slug: /download-pdfs
+title: How do I download the CV or battle card as a PDF?
+sidebar_label: Download a PDF
+description: Download my CV or the one-page portfolio battle card as a PDF from the button at the top of each page.
+keywords:
+  - PDF
+  - download
+  - resume
+  - print
+  - save
+  - battlecard
+---
+
+# How do I download the CV or battle card as a PDF?
+
+Open the page and click the download button at the top. The PDF saves to your computer's downloads folder.
+```
+
+### The published HTML
+
+Docusaurus, the tool that builds this site, turns the front matter into tags in the page's HTML `<head>`, which search engines and AI tools read. This is a shortened excerpt of the published page, formatted for reading.
+
+```html title="barbaramorach.me/help/download-pdfs (excerpt)"
+<head>
+  <!-- The title: shown in the browser tab and as the link in search results -->
+  <title>How do I download the CV or battle card as a PDF? | Barbara Morach Portfolio</title>
+
+  <!-- The description: the summary that search results and link previews show -->
+  <meta name="description" content="Download my CV or the one-page portfolio battle card as a PDF from the button at the top of each page.">
+  <meta property="og:description" content="Download my CV or the one-page portfolio battle card as a PDF from the button at the top of each page.">
+
+  <!-- The keywords: the site search matches these as well as the page text -->
+  <meta name="keywords" content="PDF,download,resume,print,save,battlecard">
+</head>
+<body>
+  <article>
+    <!-- The question, as the page heading -->
+    <h1>How do I download the CV or battle card as a PDF?</h1>
+
+    <!-- The answer, in the first sentence -->
+    <p>Open the page and click the download button at the top. The PDF saves to your computer's downloads folder.</p>
+    ...
+  </article>
+</body>
+```
+
+{/*
+These two code blocks copy help/view-samples/download-pdfs.md and its built page by hand.
+If that article's front matter or first paragraph changes, update them here too.
+*/}
+
+## How search avoids finding itself
+
+A help center has pages about searching, and those pages mention many search terms. If the search could find them, they would crowd the top of every result list without answering anything. This site leaves the pages about finding things out of the search index:
+
+- **The search results page** (`/search`). The search tool always leaves its own results page out.
+- **[Help center search](search.mdx).** It lists every suggested search term, so it would come first in the results for each one.
+- **The two topic pages.** They list the titles and summaries of their articles, so they would show up next to the articles themselves.
+- **This page.** Its example repeats an article's keywords, so a search for "resume" or "PDF" would find this page instead of the article that answers the question.
+
+Everything else is searched: the portfolio, the CV, the blog, and every help article. The setting is `ignoreFiles` in [docusaurus.config.js](https://github.com/zombiebadger0-CT/Barbara_Portfolio/blob/main/docusaurus.config.js) on GitHub.
+
+## How I built it
+
+I decided what to build and directed the work. Claude Code suggested approaches, wrote the code and first drafts, and ran the checks. I reviewed and tested every change before it was committed, and edited the writing where it needed it. For the full pipeline, see [Docs-as-code pipeline](/portfolio/docs-as-code-pipeline).

@@ -1,0 +1,41 @@
+---
+title: Help center search
+description: Search Barbara Morach's portfolio, CV, and blog, browse help topics, or try a suggested search for a documentation tool or skill.
+sidebar_position: 2
+pagination_next: null
+---
+
+import HelpSearch, {SearchPrompts} from '@site/src/components/HelpSearch';
+import SectionCards from '@site/src/components/SectionCards';
+
+# Help center search
+
+How can I help? Search the portfolio, CV, and blog, or browse the help topics.
+
+<HelpSearch />
+
+## Browse help topics
+
+<SectionCards exclude={['index']} />
+
+## Try searching for
+
+Not sure what to search for? Try one of these searches for tools I use. To see which tools I use directly and which I use through Claude Code, see [What tools and skills does Barbara use?](about/tools-and-skills.md)
+
+<SearchPrompts
+  terms={[
+    'Vale',
+    'GitHub Actions',
+    'Docusaurus',
+    'OpenAPI',
+    'Claude Code',
+    'markdownlint',
+    'Puppeteer',
+    '21 CFR',
+  ]}
+/>
+
+{/*
+This page is left out of search results (ignoreFiles in docusaurus.config.js),
+because it lists every suggested term and would otherwise come first each time.
+*/}
