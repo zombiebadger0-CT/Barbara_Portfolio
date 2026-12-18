@@ -11,7 +11,8 @@
     "build/**",
     ".docusaurus/**",
     "package-lock.json",
-    "static/**"
+    "static/**",
+    "notes/**"
   ],
   "words": [
     "Anca",
