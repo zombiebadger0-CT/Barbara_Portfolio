@@ -160,6 +160,12 @@ const config = {
         theme: {
           customCss: './src/css/custom.css',
         },
+        // The referral pages (/hi and /hello) copy the home page so analytics
+        // can tell which link a visitor used. Keep them out of the sitemap so
+        // search engines don't treat them as separate pages.
+        sitemap: {
+          ignorePatterns: ['/hi', '/hi/', '/hello', '/hello/'],
+        },
       }),
     ],
   ],
@@ -191,7 +197,16 @@ const config = {
         //   their articles' titles and summaries.
         // Help articles are still searched. The plugin leaves its own results
         // page (/search) out on its own.
-        ignoreFiles: ['help', 'help/search', 'help/view-samples', 'help/about'],
+        // - hi and hello: the referral pages. They copy the home page, which
+        //   is already searched.
+        ignoreFiles: [
+          'help',
+          'help/search',
+          'help/view-samples',
+          'help/about',
+          'hi',
+          'hello',
+        ],
         // Give the index file a new name on each build, so visitors never
         // get an old, cached index.
         hashed: true,
