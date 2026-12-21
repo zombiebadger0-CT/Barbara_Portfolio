@@ -90,6 +90,18 @@ jobs:
       # https://barbaramorach.me. Needs no dependencies, so it skips npm ci.
       - run: node scripts/check-old-urls.mjs
 
+  colors:
+    name: Color check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      # Fails if any CSS file uses a color that isn't in src/css/palette.json.
+      # Needs no dependencies, so it skips npm ci.
+      - run: node scripts/check-colors.mjs
+
   commits:
     name: Commit messages
     runs-on: ubuntu-latest
@@ -196,7 +208,7 @@ jobs:
 
   pr-status:
     name: Open PR and report status
-    needs: [build, markdownlint, spelling, vale, old-urls, accessibility, commits, openapi-lint, api-docs-test]
+    needs: [build, markdownlint, spelling, vale, old-urls, colors, accessibility, commits, openapi-lint, api-docs-test]
     # Run even when a check fails (so the comment can report it), but not when cancelled.
     # Skip for Dependabot: it opens its own pull requests, and its read-only
     # token can't post comments.
@@ -215,6 +227,7 @@ jobs:
       SPELLING: ${{ needs.spelling.result }}
       VALE: ${{ needs.vale.result }}
       OLD_URLS: ${{ needs.old-urls.result }}
+      COLORS: ${{ needs.colors.result }}
       ACCESSIBILITY: ${{ needs.accessibility.result }}
       COMMITS: ${{ needs.commits.result }}
       OPENAPI_LINT: ${{ needs.openapi-lint.result }}
@@ -250,7 +263,7 @@ jobs:
         run: |
           icon() { case "$1" in success) echo "✅ Passed";; failure) echo "❌ Failed";; *) echo "⚪ $1";; esac; }
           SHA=$(git rev-parse --short HEAD)
-          if [ "$BUILD$MARKDOWNLINT$SPELLING$VALE$OLD_URLS$ACCESSIBILITY$COMMITS$OPENAPI_LINT$API_DOCS_TEST" = "successsuccesssuccesssuccesssuccesssuccesssuccesssuccesssuccess" ]; then
+          if [ "$BUILD$MARKDOWNLINT$SPELLING$VALE$OLD_URLS$COLORS$ACCESSIBILITY$COMMITS$OPENAPI_LINT$API_DOCS_TEST" = "successsuccesssuccesssuccesssuccesssuccesssuccesssuccesssuccesssuccess" ]; then
             HEADLINE="✅ **All docs checks passed.** Before merging, fill in **How to test** in the description. The pull request checks need it."
           else
             HEADLINE="❌ **Some checks failed. Fix them before merging.** [See the details]($RUN_URL)."
@@ -267,6 +280,7 @@ jobs:
           | Spell check | $(icon "$SPELLING") |
           | Prose style (Vale) | $(icon "$VALE") |
           | Old URL check | $(icon "$OLD_URLS") |
+          | Color check | $(icon "$COLORS") |
           | Accessibility | $(icon "$ACCESSIBILITY") |
           | Commit messages | $(icon "$COMMITS") |
           | OpenAPI lint | $(icon "$OPENAPI_LINT") |
@@ -277,5 +291,5 @@ jobs:
           gh pr comment "$PR" --body-file comment.md
 
       - name: Fail if any check failed
-        if: needs.build.result != 'success' || needs.markdownlint.result != 'success' || needs.spelling.result != 'success' || needs.vale.result != 'success' || needs['old-urls'].result != 'success' || needs.accessibility.result != 'success' || needs.commits.result != 'success' || needs['openapi-lint'].result != 'success' || needs['api-docs-test'].result != 'success'
+        if: needs.build.result != 'success' || needs.markdownlint.result != 'success' || needs.spelling.result != 'success' || needs.vale.result != 'success' || needs['old-urls'].result != 'success' || needs.colors.result != 'success' || needs.accessibility.result != 'success' || needs.commits.result != 'success' || needs['openapi-lint'].result != 'success' || needs['api-docs-test'].result != 'success'
         run: exit 1

@@ -8,6 +8,10 @@
  *   Acid Green    #C6FF00  (accent: only on dark surfaces or as decoration,
  *                           because it is unreadable as text on light backgrounds)
  *   Soft Gray     #F4F6F8  (page background)
+ *
+ * Every color in the site's CSS must be listed in src/css/palette.json:
+ * these five, the shades and tints made from them, and a few documented
+ * exceptions. The color check (npm run lint:colors) enforces it.
  */
 
 :root {
@@ -30,6 +34,26 @@
   --ifm-color-primary-light: #28394e;
   --ifm-color-primary-lighter: #293c52;
   --ifm-color-primary-lightest: #2f445c;
+
+  /* Docusaurus's built-in box colors, replaced with palette colors.
+     Info (also used by collapsible "Read more" sections): Slate Blue.
+     Note: Cool Gray. Tip: Acid Green. Warning and danger keep their
+     yellow and red, because those colors carry meaning. */
+  --ifm-color-info: #243447;
+  --ifm-color-info-dark: #202f40;
+  --ifm-color-info-darker: #1f2c3c;
+  --ifm-color-info-darkest: #192432;
+  --ifm-color-info-light: #28394e;
+  --ifm-color-info-lighter: #293c52;
+  --ifm-color-info-lightest: #2f445c;
+  --ifm-color-info-contrast-background: var(--site-tint);
+  --ifm-color-info-contrast-foreground: var(--site-charcoal);
+  --ifm-color-secondary-dark: var(--site-cool-gray);
+  --ifm-color-secondary-contrast-background: var(--site-tint);
+  --ifm-color-secondary-contrast-foreground: var(--site-charcoal);
+  --ifm-color-success-dark: #a3d100;
+  --ifm-color-success-contrast-background: #f6ffd9;
+  --ifm-color-success-contrast-foreground: var(--site-charcoal);
 
   /* Neutrals */
   --ifm-background-color: var(--site-soft-gray);
@@ -185,6 +209,26 @@
 .card {
   background: var(--site-surface);
   border-top: 3px solid var(--site-acid);
+}
+
+/* Collapsible sections (<details> in Markdown), such as "Read more" on the
+   About page: white like the cards, with an acid-green left edge. The arrow
+   is Slate Blue and the line under the summary is a light gray. */
+details.alert {
+  --ifm-alert-background-color: var(--site-surface);
+  --ifm-alert-foreground-color: var(--site-slate);
+  --docusaurus-details-decoration-color: var(--site-slate);
+  border: 1px solid var(--site-border);
+  border-left: 5px solid var(--site-acid);
+}
+
+details.alert > summary {
+  color: var(--site-charcoal);
+  font-weight: 600;
+}
+
+details.alert [class*='collapsibleContent'] {
+  border-top-color: var(--site-border);
 }
 
 /* Let a card's full-text tooltip show outside the card's edges
