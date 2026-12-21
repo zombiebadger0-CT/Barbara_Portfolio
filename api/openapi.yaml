@@ -174,7 +174,9 @@ components:
       schema:
         type: integer
         minimum: 1
-      example: 1
+      # No example here on purpose: the API reference's request panel would
+      # pre-fill it in the ID field. Leave the field empty so readers see the
+      # helper text until they type an ID.
 
   schemas:
     Cat:
