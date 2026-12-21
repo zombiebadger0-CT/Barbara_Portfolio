@@ -25,6 +25,16 @@ Guidance for Claude Code when working in this repository.
 - Pull requests are squash merged, so the PR title becomes the commit on `main`. Keep the title in the same format.
 - Every PR description needs a filled-in **How to test** section (a required check enforces it). When you open or update a PR, write concrete steps, such as the `npm start` URL to open and what to look for.
 
+## Colors
+
+- Use only the site palette: Deep Charcoal `#0B0F14`, Slate Blue `#243447`, Cool Gray `#6B7A8F`, Acid Green `#C6FF00`, and Soft Gray `#F4F6F8`. Details and rules are in the README's **Colors** section.
+- In CSS, use the `--site-*` variables in `src/css/custom.css` instead of hex codes.
+- **Custom elements that hold content** (cards, boxes, panels, collapsible sections, banners) must always try the palette first, or a shade or tint of it.
+- **Standard API documentation colors always take precedence over the palette**: HTTP method colors (GET, POST, DELETE), response code colors, and required or deprecated markers.
+- **Small tags or labels that need to stand out** from each other (such as the Recommendations team tags) may use colors outside the palette.
+- `src/css/palette.json` lists every allowed color. Exceptions need a `kind` of `api-standard` or `label`. `npm run lint:colors` (also run in CI) fails on any unlisted color or any exception without an allowed kind. Don't add a color there without asking the user first.
+- When adding a Docusaurus feature that brings its own colors (admonitions, tabs, badges), check that it matches the palette.
+
 ## Writing style: sentence-case headings
 
 - All content follows the **Google developer documentation style guide**, which Vale enforces in CI.

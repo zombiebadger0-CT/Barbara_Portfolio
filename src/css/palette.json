@@ -1,0 +1,50 @@
+{
+  "description": "The only colors the site's CSS may use. The color check (npm run lint:colors) fails if a CSS file uses any other color. See the Colors section of README.md.",
+  "rules": [
+    "Custom elements that hold content (cards, boxes, panels, collapsible sections, banners) use the palette, or a shade or tint of it, listed under derived. Try the palette first, every time.",
+    "Exceptions are allowed only for two kinds of color, given as each exception's kind:",
+    "api-standard: standard API documentation conventions, such as HTTP method colors (GET, POST, DELETE), response code colors, and required or deprecated markers. These always take precedence over the palette.",
+    "label: small tags or labels that need to stand out from each other, such as the team tags on the Recommendations page."
+  ],
+  "palette": [
+    {"name": "Deep Charcoal", "hex": "#0B0F14", "role": "Primary", "use": "Dark surfaces (navbar, footer, home page banner) and headings"},
+    {"name": "Slate Blue", "hex": "#243447", "role": "Secondary", "use": "Body text, links, and buttons"},
+    {"name": "Cool Gray", "hex": "#6B7A8F", "role": "Supporting", "use": "Borders, link underlines, and muted details. Too light for small text: use #55657A instead."},
+    {"name": "Acid Green", "hex": "#C6FF00", "role": "Accent", "use": "Accent lines and highlights. Use it as text only on dark surfaces: it's unreadable as text on light backgrounds."},
+    {"name": "Soft Gray", "hex": "#F4F6F8", "role": "Background", "use": "Page background"}
+  ],
+  "derived": [
+    {"hex": "#FFFFFF", "use": "White: cards, boxes, and text on dark surfaces"},
+    {"hex": "#000000", "use": "Black: shadows and fade-out masks only"},
+    {"hex": "#141C26", "use": "Charcoal-to-slate step in the home page banner gradient"},
+    {"hex": "#1F2630", "use": "Search box on the dark navbar"},
+    {"hex": "#192432", "use": "Slate Blue, darkest (Docusaurus brand and info shades)"},
+    {"hex": "#1F2C3C", "use": "Slate Blue, darker (Docusaurus brand and info shades)"},
+    {"hex": "#202F40", "use": "Slate Blue, dark (Docusaurus brand and info shades)"},
+    {"hex": "#28394E", "use": "Slate Blue, light (Docusaurus brand and info shades)"},
+    {"hex": "#293C52", "use": "Slate Blue, lighter (Docusaurus brand and info shades)"},
+    {"hex": "#2F445C", "use": "Slate Blue, lightest (Docusaurus brand and info shades)"},
+    {"hex": "#55657A", "use": "Darker Cool Gray that meets the 4.5:1 contrast ratio for small text"},
+    {"hex": "#AAB4C2", "use": "Light Cool Gray for the copyright line on the dark footer"},
+    {"hex": "#D5DBE3", "use": "Light text on dark surfaces"},
+    {"hex": "#F5F7FA", "use": "Lightest text on dark surfaces"},
+    {"hex": "#DDE2E8", "use": "Light Cool Gray for borders and dividers"},
+    {"hex": "#E8ECF0", "use": "Light Cool Gray tint for sidebar highlights, tags, and note and info boxes"},
+    {"hex": "#A3D100", "use": "Acid Green, dark (tip box border)"},
+    {"hex": "#F6FFD9", "use": "Acid Green tint (tip box background)"}
+  ],
+  "exceptions": [
+    {"hex": "#C4161C", "kind": "api-standard", "use": "API reference: red for DELETE and required fields. Darkened so it meets WCAG AA contrast."},
+    {"hex": "#1A7F37", "kind": "api-standard", "use": "API reference: green for POST and success responses. Darkened so it meets WCAG AA contrast."},
+    {"hex": "#0757B5", "kind": "api-standard", "use": "API reference: blue for informational responses and nullable fields. Darkened so it meets WCAG AA contrast."},
+    {"hex": "#9A6700", "kind": "api-standard", "use": "API reference: amber for deprecated fields. Darkened so it meets WCAG AA contrast."},
+    {"hex": "#57606A", "kind": "api-standard", "use": "API reference: gray type names and hint text. Darkened so it meets WCAG AA contrast."},
+    {"hex": "#9198A1", "kind": "api-standard", "use": "API reference: hint text in dark mode (dark mode is turned off, so this is kept only in case it's turned on)"},
+    {"hex": "#E9F7C2", "kind": "label", "use": "Recommendations: Product team tag"},
+    {"hex": "#DFE9F5", "kind": "label", "use": "Recommendations: Services team tag"},
+    {"hex": "#EBE4F6", "kind": "label", "use": "Recommendations: UX team tag"},
+    {"hex": "#FAE6D8", "kind": "label", "use": "Recommendations: Marketing team tag"},
+    {"hex": "#D9F1EC", "kind": "label", "use": "Recommendations: Support team tag"},
+    {"hex": "#F6EFCC", "kind": "label", "use": "Recommendations: QA team tag"}
+  ]
+}

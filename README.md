@@ -19,8 +19,62 @@ run `npm start` or `npm run build`, so don't edit the files in
 regenerate them by hand, run `npm run gen:api`. The API itself is in `api/`;
 see `api/README.md`.
 
-Theme colors are in `src/css/custom.css`. Navigation, footer, and site
-title are in `docusaurus.config.js`.
+Theme colors are in `src/css/custom.css` (see [Colors](#colors)).
+Navigation, footer, and site title are in `docusaurus.config.js`.
+
+## Colors
+
+The site uses one palette:
+
+| Color         | Hex       | Role       | Use                                                        |
+| ------------- | --------- | ---------- | ---------------------------------------------------------- |
+| Deep Charcoal | `#0B0F14` | Primary    | Dark surfaces (navbar, footer, home page banner), headings |
+| Slate Blue    | `#243447` | Secondary  | Body text, links, buttons                                  |
+| Cool Gray     | `#6B7A8F` | Supporting | Borders, link underlines, muted details                    |
+| Acid Green    | `#C6FF00` | Accent     | Accent lines and highlights                                |
+| Soft Gray     | `#F4F6F8` | Background | Page background                                            |
+
+Rules:
+
+- In CSS, use the palette variables in `src/css/custom.css`, such as
+  `var(--site-slate)` and `var(--site-acid)`, instead of typing hex codes.
+- Use Acid Green as text only on dark surfaces. On light backgrounds it's
+  unreadable, so use it there only for lines, edges, and highlights.
+- For small text in Cool Gray, use the darker `#55657A`, which meets the WCAG
+  AA contrast ratio.
+- Docusaurus's built-in colors (such as the teal of info boxes and
+  collapsible sections) are replaced with palette colors in `custom.css`.
+
+### When to use the palette, and when not to
+
+- **Palette first.** Custom elements that hold content, such as cards, boxes,
+  panels, collapsible sections, and banners, always try the palette first,
+  or a shade or tint of a palette color.
+- **Standard API documentation wins.** Standard API documentation colors,
+  such as GET, POST, and DELETE method colors, response code colors, and
+  required or deprecated markers, always take precedence over the palette.
+  Readers expect them, and they carry meaning.
+- **Labels that need to stand out.** Small tags or labels that must be told
+  apart at a glance, such as the team tags on the Recommendations page, can
+  use colors outside the palette.
+
+No other exceptions are allowed.
+
+### The color check
+
+`src/css/palette.json` lists every color the CSS may use: the palette, the
+shades and tints made from it (`derived`), and the exceptions. Each exception
+must have a `kind` of `api-standard` or `label` and a `use` that says where
+it's used. The color check fails if a CSS file uses any color that isn't
+listed, or if an exception has no allowed kind:
+
+```bash
+npm run lint:colors
+```
+
+To add a color, first try a shade or tint of a palette color and add it to
+`derived`. Add it to `exceptions` only if it fits one of the two allowed
+kinds.
 
 ## Run locally
 
@@ -48,7 +102,7 @@ Every push to a branch runs automated checks in GitHub Actions
 when it's ready to merge. Merging into `main` deploys the site to GitHub Pages
 (`.github/workflows/deploy.yml`).
 
-To run the Markdown, spelling, old URL, and OpenAPI checks locally:
+To run the Markdown, spelling, old URL, color, and OpenAPI checks locally:
 
 ```bash
 npm run lint
