@@ -2,6 +2,9 @@
   "label": "API documentation samples",
   "description": "REST API documentation for a live sandbox API, with a case study and developer docs.",
   "position": 3,
+  "customProps": {
+    "icon": "code"
+  },
   "link": {
     "type": "doc",
     "id": "api-docs/index"

@@ -1,0 +1,13 @@
+/* A small Slate Blue tile with an acid-green icon, to match the acid-green
+   top edge of the cards. */
+.tile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--ifm-global-radius);
+  background: var(--site-slate);
+  color: var(--site-acid);
+}

@@ -67,6 +67,7 @@ const ONLINE_HELP_CARD = {
   type: 'link',
   label: 'Online help',
   href: '/help',
+  customProps: {icon: 'circle-help'},
   description:
     'Browse help articles about this website, or search the whole site. ' +
     'The articles are written so that searches and AI answer tools find them.',
