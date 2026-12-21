@@ -56,6 +56,8 @@ The automated checks caught problems before they reached the live site:
   - The site's code highlighting colors also had low contrast. This was a site-wide problem that the API pages revealed.
   - Some lists contained `<div>` elements instead of `<li>` elements, which confuses screen readers. I fixed this with small wrapper components instead of editing the plugin, so plugin updates don't undo the fix.
 
-I found usability issues with running the API, and added helper text to clarify the process.
+  After the fixes, every page on the site passes.
+
+I found usability issues with running the API and had helper text added to clarify the process.
 
 I also tested the **Send API Request** panel from the published reference against the live API, including an expected `404` error for a cat that doesn't exist.
