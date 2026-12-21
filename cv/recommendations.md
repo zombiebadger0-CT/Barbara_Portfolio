@@ -2,6 +2,8 @@
 title: Recommendations
 description: Selected LinkedIn recommendations for Barbara Morach from past coworkers.
 sidebar_position: 3
+sidebar_custom_props:
+  icon: message-square-quote
 ---
 
 import Recommendation from '@site/src/components/Recommendation';

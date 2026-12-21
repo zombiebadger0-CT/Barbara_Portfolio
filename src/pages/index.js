@@ -2,26 +2,31 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
+import CardIcon from '@site/src/components/CardIcon';
 import styles from './index.module.css';
 
 const sections = [
   {
     title: 'About',
+    icon: 'user-round',
     to: '/about',
     text: 'How I went from bench scientist to technical writer and product enablement, and why I care about responsible, AI-assisted workflows.',
   },
   {
     title: 'CV and recommendations',
+    icon: 'file-user',
     to: '/cv',
     text: 'My experience, skills, and tools, and coworker recommendations pulled from LinkedIn.',
   },
   {
     title: 'Portfolio',
+    icon: 'briefcase-business',
     to: '/portfolio',
     text: 'Writing samples: guides, API references, tutorials, and more.',
   },
   {
     title: 'Blog',
+    icon: 'pen-line',
     to: '/blog',
     text: 'Notes on technical writing, docs tooling, and content strategy.',
   },
@@ -77,8 +82,9 @@ function SectionCards() {
     <section className={styles.sections}>
       <div className="container">
         <div className={styles.grid}>
-          {sections.map(({title, to, text}) => (
+          {sections.map(({title, icon, to, text}) => (
             <Link key={title} to={to} className={styles.card}>
+              <CardIcon name={icon} className={styles.cardIcon} />
               <Heading as="h2" className={styles.cardTitle}>
                 {title}
               </Heading>

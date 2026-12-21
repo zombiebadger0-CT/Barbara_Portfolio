@@ -2,6 +2,8 @@
 title: CV
 sidebar_position: 2
 description: CV of Barbara Morach, Product Enablement and Knowledge Base Manager and Senior Technical Writer.
+sidebar_custom_props:
+  icon: file-user
 ---
 
 # Barbara Morach

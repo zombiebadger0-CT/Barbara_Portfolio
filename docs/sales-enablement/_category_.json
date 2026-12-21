@@ -2,6 +2,9 @@
   "label": "Sales enablement samples",
   "description": "A demo script, buyer personas, and a battle card, written for this portfolio as the product.",
   "position": 7,
+  "customProps": {
+    "icon": "presentation"
+  },
   "link": {
     "type": "doc",
     "id": "sales-enablement/index"
