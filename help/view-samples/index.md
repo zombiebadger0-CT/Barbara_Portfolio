@@ -1,11 +1,11 @@
 ---
-title: How do I view documentation samples?
+title: Viewing documentation samples
 description: Help viewing the documentation samples on Barbara Morach's portfolio, including cat shelter API test responses, sales enablement samples, and PDF downloads.
 sidebar_position: 1
 pagination_next: null
 ---
 
-# How do I view documentation samples?
+# Viewing documentation samples
 
 Most samples are web pages that you can read in any browser. A few need an extra step, such as sending a test request or downloading a file. These articles explain how.
 
