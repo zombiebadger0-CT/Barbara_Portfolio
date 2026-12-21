@@ -8,7 +8,7 @@ const sections = [
   {
     title: 'About',
     to: '/about',
-    text: 'Who I am, how I work, and what I care about in documentation.',
+    text: 'How I went from bench scientist to technical writer and product enablement, and why I care about responsible, AI-assisted workflows.',
   },
   {
     title: 'CV and recommendations',
